@@ -409,9 +409,13 @@ function galleryModel(){
   for(let j=0;j<65;j++){let x=-9.3+j*.136;let m=1.55+.33*Math.cos(j*.21),span=.25+Math.sin(j*.34)**2*.66;out+=line([[x,.14,m-span],[x,.14,m+span]],['#ff8bc6','#ff4c9d','#f5c4e0','#b73f89'][j%4],2.8)}
   out+=poly(beam(.18,.13,8.74,.13,2.94,.12),'url(#film)');
   out+=wall(-.1,0,-.1,9.03,2.05);
-  for(const [x,y,d] of [[2.4,2.62,.47],[5.04,2.29,-.35],[7.64,2.98,.38],[3.7,4.32,-.56],[1.1,4.8,.35],[6.34,5.08,-.33]]){
-    out+=poly(beam(x-d,y,x+d,y+1.5,3.12,.08),'url(#silk)','#ffcee6',1.1);
-    for(let i=1;i<5;i++)out+=line([[x-d+i*d*.4,y+i*.3,3.1],[x-d+i*d*.4,y+i*.3,.1]],'#ffe1f05a',.8)
+  // Six upright sheets perpendicular to the projection wall. Both rows share fixed depths.
+  const fabricRows=[{start:2.35,xs:[2.4,5.02,7.64]},{start:4.65,xs:[1.09,3.71,6.33]}];
+  for(const {start,xs} of fabricRows)for(const x of xs){
+    const end=start+1.8;
+    out+='<g class="fabric-panel">'+poly(beam(x,start,x,end,3.12,.08),'url(#silk)','#ffcee6',1.45);
+    for(let i=1;i<5;i++)out+=line([[x,start+i*.36,3.12],[x,start+i*.36,.08]],'#ffe1f055',.8);
+    out+=line([[x,start,3.12],[x,end,3.12]],'#fff4fa',2)+'</g>';
   }
   out+=wall(12.88,1.88,12.88,6.655,1.8)+poly(beam(9.52,2.01,11.17,2.01,1.98,.82),'#0c0710','#fef3f9',1.5)+poly(beam(12.73,3.4,12.73,5.1,1.77,.55),'#eb7db8','#fee5f7',1.5)+wall(8.96,6.655,11.78,6.655,.9);
   out+=block(-6.2,7.95,-2.15,11.55,.12,0,'#16151a');
@@ -426,7 +430,7 @@ function galleryModel(){
   out+=wall(-2.15,13.405,-2.15,16.3,.92)+wall(-5.15,15.95,-2.15,15.95,1.15)+wall(-4.48,12.75,-2.15,12.75,1.15);
   let [ex,ey]=point([-6.55,15.5]);
   out+='<text x="'+ex+'" y="'+(ey+67)+'" text-anchor="middle" fill="#ffc2e1" font-family="sans-serif" font-weight="bold" font-size="34">'+t('입구','Entry')+'</text>';
-  const spots=[[4.22,8.1,2.1],[4,2.65,2.05],[8.56,10.3,1.74],[4.25,13.38,.8],[10.96,4.1,1.32],[-4.95,3.34,1.22]];
+  const spots=[[4.22,8.1,2.1],[4.1,1.34,2.7],[8.56,10.3,1.74],[4.25,13.38,.8],[10.96,4.1,1.32],[-4.95,3.34,1.22]];
   const pins=WORKS.map((w,i)=>{let [x,y]=point(spots[i]);return '<a href="#'+w.id+'" class="art-pin" aria-label="'+w.number+' '+workName(w)+'"><g transform="translate('+x+' '+y+')"><circle r="49" fill="transparent"/><circle class="halo" r="42" fill="#f859a044"/><circle class="pin" r="35" fill="#ff8fc4" stroke="#210f1b" stroke-width="3"/><text y="13" font-family="Helvetica,Arial,sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#1b0c17">'+w.number+'</text></g></a>'}).join('');
   return '<svg class="room-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 770 614" role="group" aria-label="'+t('전시장 3D 도면','3D exhibition map')+'">'+out+pins+'</svg>';
 }
