@@ -244,8 +244,8 @@ body{font-family:var(--sans);padding:0;background:var(--paper)}
 .rose-menu::backdrop{background:#000a;backdrop-filter:blur(12px)}
 body:has(.rose-menu[open]){overflow:hidden}
 .rose-menu-head{position:relative;display:grid;place-items:center;min-height:92px;border-bottom:1px solid #fff}
-.rose-menu-head h2{font-weight:300;font-size:1.95rem}
-.menu-close{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;border:1px solid #fff;background:transparent;color:#fff;font:300 26px var(--sans)}
+.rose-menu-head h2{font-weight:600;font-size:1.95rem}
+.menu-close{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;border:1px solid #fff;background:transparent;color:#fff;font:600 26px var(--sans)}
 .rose-menu-nav{display:grid}
 .rose-menu-nav a{display:grid;place-items:center;min-height:58px;border-bottom:1px solid #fff;text-align:center}
 .rose-menu-nav [aria-current]{font-weight:700}
@@ -255,7 +255,7 @@ body:has(.rose-menu[open]){overflow:hidden}
 .cover-meta span:first-child{max-width:21ch}.cover-meta span:last-child{text-align:right;white-space:nowrap}
 #entry-title{text-align:center;overflow-wrap:normal;line-height:1}
 .arrival-project-title{display:block;margin:30px auto 18px;font-family:var(--sans);font-size:clamp(1.9rem,9.5vw,3rem);font-weight:400;letter-spacing:-.055em;line-height:.98}
-.arrival-title{display:block;margin:24px auto 12px;font-family:var(--sans);font-size:clamp(2.65rem,12.5vw,3.8rem);font-weight:300;letter-spacing:-.065em;line-height:1.05}
+.arrival-title{display:block;margin:24px auto 12px;font-family:var(--sans);font-size:clamp(2.65rem,12.5vw,3.8rem);font-weight:600;letter-spacing:-.065em;line-height:1.05}
 .arrival-byline{margin:0 auto 28px;text-align:center;font:400 .85rem/1.5 var(--mono);letter-spacing:.1em}
 .arrival-asset{position:relative;overflow:hidden;width:100%;aspect-ratio:1;margin:24px 0;border:1px dotted #fff;background:#111}
 .arrival-asset img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
@@ -310,9 +310,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .at-map{--guide-width:690px}
 .atlas{padding-top:1.45rem;padding-bottom:2rem}
 .atlas-header{text-align:center}
-.floor-code{color:#ff90c4;font:500 .87rem/1.5 var(--mono);letter-spacing:.09em}
-.atlas-header h1{font:400 clamp(2rem,8vw,2.55rem)/1.2 var(--sans);letter-spacing:-.055em;margin:.45rem 0}
-.atlas-header p{font-size:1rem;color:#eee5ec;line-height:1.5}
+.floor-code{color:#ff9aca;font:600 1rem/1.5 var(--mono);letter-spacing:.07em}
+.atlas-header h1{font:700 clamp(2.125rem,8vw,2.55rem)/1.25 var(--sans);letter-spacing:-.04em;margin:.45rem 0}
+.atlas-header p{font:600 1.1875rem/1.55 var(--sans);color:#f7eff3;text-wrap:balance}
 .atlas-stage{margin:.8rem -12px 1.4rem}
 .rotor{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
 .rotor:active{cursor:grabbing}
@@ -321,21 +321,29 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .art-pin:hover .pin,.art-pin:focus-visible .pin,.art-pin:active .pin{stroke:white;fill:#ffd2e8;stroke-width:5px}
 .art-pin:hover .halo,.art-pin:focus-visible .halo{fill:#ff4794ad}
 .rotate-group{display:flex;align-items:center;justify-content:center;gap:.25rem;flex-wrap:wrap}
-.rotate-group span{font-size:.9rem;color:#e1c7d3;margin-right:.5rem}
-.rotate-group button{background:none;border:1px solid #705465;padding:0 .7rem;color:#ffabd2;min-width:44px;min-height:44px;font:500 .95rem var(--sans);border-radius:24px}
+.rotate-group span{font:600 1.0625rem/1.45 var(--sans);color:#f6e4ef;margin-right:.5rem}
+.rotate-group button{background:none;border:1px solid #705465;padding:0 .7rem;color:#ffabd2;min-width:44px;min-height:44px;font:600 1.0625rem var(--sans);border-radius:24px}
 .rotate-group button:not([data-angle="0"]){font-size:1.5rem}
 .rotate-group button:active{background:#422636}
-.room-index{margin:0 0 2rem}
-.room-index h2{color:#ffc2de;font:500 1rem/1.5 var(--sans);padding:.6rem 0;letter-spacing:.01em;border-bottom:1px solid #e28bb5}
-.room-index a{display:grid;grid-template-columns:2.6rem auto;align-items:center;column-gap:.3rem;min-height:58px;padding:.85rem 0;border-bottom:1px dotted #665561;font:500 1.19rem/1.4 var(--sans)}
+.room-index{margin:0 0 2.25rem;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.room-index h2{color:#ffc2de;font:700 1.625rem/1.45 var(--sans);padding:.75rem 0;letter-spacing:-.025em;border-bottom:1px solid #e28bb5}
+.room-index a{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.3rem .65rem;text-align:center;min-height:64px;padding:1.05rem 0;border-bottom:1px dotted #856a7c;font:700 1.5rem/1.4 var(--sans);letter-spacing:-.02em}
 .room-index a:hover,.room-index a:focus-visible,.backlink,.room-link,.at-map .guide-lang{color:#ffaacd}
-.room-num{font:500 1.1rem/1.5 var(--mono);color:#ff88bd}
-.room-prompt{grid-column:2;font-size:1rem;color:#cfc4ca;line-height:1.54;margin-top:.15rem;word-break:keep-all}
+.room-num{font:700 1.375rem/1.4 var(--mono);letter-spacing:0;color:#ff99c8}
+.room-prompt{flex:0 0 100%;min-width:0;font:600 1.25rem/1.55 var(--sans);letter-spacing:-.015em;color:#f6edf2;word-break:keep-all;text-wrap:balance;overflow-wrap:anywhere}
 .atlas .guide-rule-link,.art-body .textlink{color:#ffb7d5;border-color:#d781a4}
-.detail-photo img[src$="portal.webp"]{filter:grayscale(1) url(#portal-tone)}
-@media(max-width:370px){.rotate-group span{font-size:.875rem;margin-right:.1rem}.rotate-group button{padding-inline:.48rem}}
+@media(max-width:370px){.rotate-group span{flex-basis:100%;text-align:center;margin:0 0 .2rem}.rotate-group button{padding-inline:.48rem}}
 @media(max-height:520px){.room-scene{max-height:none;max-width:440px;margin:auto}}
-</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portal-tone" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0 .46 .88 1 1"/><feFuncG type="table" tableValues="0 .12 .24 .52 1"/><feFuncB type="table" tableValues="0 .29 .56 .79 1"/></feComponentTransfer></filter></defs></svg><a id="skip" href="#main" class="skip">본문으로</a><header id="header"></header><main id="main" tabindex="-1"></main><footer id="foot"></footer><script>const WORKS = [
+.guide-bar{flex-wrap:wrap;gap:.25rem .5rem}
+.guide-lang,.overline{font-weight:600;font-size:1rem;letter-spacing:.035em}
+.guide-rule-link,.backlink,.primary-action,.rose-menu-nav a{font-size:1.1875rem;font-weight:600}
+.art-heading h1,.art-body h2,.detail h1,.english-title{font-weight:650}
+.art-body .steps li,.art-body .lead{font-size:1.25rem;line-height:1.7;font-weight:600}
+.art-body .steps li:before{font-size:1.125rem;line-height:1.9;font-weight:700}
+.art-body .subtitle,.work-figure figcaption,.footer-inner{font-size:1.0625rem;font-weight:600;color:#e6dbe1}
+.arrival-byline,.arrival-summary,.cover-meta,.exhibition-copy p,.info-list{font-weight:500}
+@media(max-width:370px){.guide-bar .global-actions{gap:6px}.guide-lang{letter-spacing:0}.wordmark{letter-spacing:.1em}}
+</style></head><body><a id="skip" href="#main" class="skip">본문으로</a><header id="header"></header><main id="main" tabindex="-1"></main><footer id="foot"></footer><script>const WORKS = [
   {id:'metal-rose',number:'01',room:1,title:'The Metal Rose',ko:'메탈 로즈',image:'rose-scene-3.webp',alt:['영상 속 장미꽃의 연분홍 꽃잎과 검은 집게','Pale pink petals and black clips in the rose film'],
    medium:['금속망 · 터치 · 영상 · 사운드','Metal mesh · touch · moving image · sound'], action:['10개의 금속 장미를 터치해보세요.','Touch the 10 metal roses.'],
    description:["얇은 금속망으로 빚은 꽃잎에 손길이 닿으면 영상과 소리가 달라집니다. 한 사람이 금속 꽃잎을 만지는 동안, 다른 사람은 그 손길에 따라 달라지는 빛 속을 걷습니다.", "When you touch a petal made of fine metal mesh, the image and sound change. As one person touches a petal, another walks through the changing light."],
@@ -363,11 +371,11 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
    steps:[['두 화면에 흐르는 장면을 찬찬히 바라보세요.','Take your time watching the scenes unfold on both screens.']],
    description:['갤러리 1 옆 작은 방에 두 개의 대형 화면이 있습니다. 한 화면에서 다른 화면으로 시선을 옮겨 보세요.','In the small room beside Gallery 1, two large screens share the space. Let your gaze move from one screen to the other.'],
    medium:['75인치 화면 두 대 · 영상','Two 75-inch screens · moving image'],caption:['두 화면의 구성 예시','Two screens · schematic view']},
-  {id:'portal',number:'06',room:2,title:'The Portal',ko:'더 포털',image:'portal.webp',alt:['어두운 화면에서 여러 인물의 윤곽과 작은 영상 창이 겹쳐지는 포털','Silhouettes and small image windows overlap on the dark projection'],
+  {id:'portal',number:'06',room:2,title:'The Portal',ko:'더 포털',image:'portal-pink.webp',alt:['분홍빛 인물의 윤곽 위로 흑백 영상 조각과 꽃, 좌표가 겹쳐진 화면','Pink silhouettes overlaid with black-and-white video fragments, flowers and coordinates'],
    medium:['카메라 · 실시간 트래킹 · 프로젝션','Camera · real-time tracking · projection'],action:['화면 앞에서 천천히 걸음을 옮겨 보세요.','Walk slowly in front of the projection.'],
    description:["몸의 움직임을 따라 벽에 비친 영상이 달라집니다. 두 사람이 서로 지나칠 때, 화면에서도 두 사람의 흔적이 포개집니다.", "The image on the wall changes as you move. When two people cross paths, their traces overlap on the wall."],
    steps:[["화면 앞에서 천천히 걸음을 옮겨 보세요.", "Walk slowly in front of the projection."], ["여럿이 걸으면 몸짓이 한 화면에 포개집니다.", "When several people walk together, their movements overlap on the same screen."]],
-   caption:['터치디자이너 작품 화면 · 핑크 색상 편집본','TouchDesigner still · pink colour treatment']}
+   caption:['터치디자이너 작품 화면','TouchDesigner still']}
 ];
 </script><script>// Visitor plan, traced in metres from the gallery's Gongse-dong drawing.
 // Orthographic cutaway. Dimensions in metres, anchored to the B1 visitor plan.
@@ -412,9 +420,9 @@ function galleryModel(){
   for(let i=0;i<7;i++){let x=1.55+i*.87;out+=poly(beam(x,13.53,x+.72,13.53,1.22+i%2*.28,.4+i%2*.4),i%2?'#ff91c1':'#8b436a','#fcdfef',1.2)}
   out+=wall(-2.15,13.405,-2.15,16.3,.92)+wall(-5.15,15.95,-2.15,15.95,1.15)+wall(-4.48,12.75,-2.15,12.75,1.15);
   let [ex,ey]=point([-6.55,15.5]);
-  out+='<text x="'+ex+'" y="'+(ey+67)+'" text-anchor="middle" fill="#ffc2e1" font-family="sans-serif" font-weight="bold" font-size="28">'+t('입구','Entry')+'</text>';
+  out+='<text x="'+ex+'" y="'+(ey+67)+'" text-anchor="middle" fill="#ffc2e1" font-family="sans-serif" font-weight="bold" font-size="34">'+t('입구','Entry')+'</text>';
   const spots=[[4.22,8.1,2.1],[4,2.65,2.05],[8.56,10.3,1.74],[4.25,13.38,.8],[10.96,4.1,1.32],[-4.95,3.34,1.22]];
-  const pins=WORKS.map((w,i)=>{let [x,y]=point(spots[i]);return '<a href="#'+w.id+'" class="art-pin" aria-label="'+w.number+' '+workName(w)+'"><g transform="translate('+x+' '+y+')"><circle r="49" fill="transparent"/><circle class="halo" r="39" fill="#f859a044"/><circle class="pin" r="32" fill="#ff8fc4" stroke="#210f1b" stroke-width="3"/><text y="11" font-family="Helvetica,Arial,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="#1b0c17">'+w.number+'</text></g></a>'}).join('');
+  const pins=WORKS.map((w,i)=>{let [x,y]=point(spots[i]);return '<a href="#'+w.id+'" class="art-pin" aria-label="'+w.number+' '+workName(w)+'"><g transform="translate('+x+' '+y+')"><circle r="49" fill="transparent"/><circle class="halo" r="42" fill="#f859a044"/><circle class="pin" r="35" fill="#ff8fc4" stroke="#210f1b" stroke-width="3"/><text y="13" font-family="Helvetica,Arial,sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#1b0c17">'+w.number+'</text></g></a>'}).join('');
   return '<svg class="room-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 770 614" role="group" aria-label="'+t('전시장 3D 도면','3D exhibition map')+'">'+out+pins+'</svg>';
 }
 </script><script>let language = 'ko';
