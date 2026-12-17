@@ -343,12 +343,17 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .art-body .subtitle,.work-figure figcaption,.footer-inner{font-size:1.0625rem;font-weight:600;color:#e6dbe1}
 .arrival-byline,.arrival-summary,.cover-meta,.exhibition-copy p,.info-list{font-weight:500}
 @media(max-width:370px){.guide-bar .global-actions{gap:6px}.guide-lang{letter-spacing:0}.wordmark{letter-spacing:.1em}}
+.atlas{padding-top:.5rem}
+.atlas-header .floor-code{display:flex;align-items:center;justify-content:space-between}
+.entry-return{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:#ffacd2;font:600 1.125rem/1.45 var(--sans);letter-spacing:normal}
+.entry-return .icon{width:1rem;height:1rem}
+.entry-return:hover,.entry-return:focus-visible{text-decoration:underline}
 </style></head><body><a id="skip" href="#main" class="skip">본문으로</a><header id="header"></header><main id="main" tabindex="-1"></main><footer id="foot"></footer><script>const WORKS = [
-  {id:'metal-rose',number:'01',room:1,title:'The Metal Rose',ko:'메탈 로즈',image:'rose-scene-3.webp',alt:['영상 속 장미꽃의 연분홍 꽃잎과 검은 집게','Pale pink petals and black clips in the rose film'],
+  {id:'metal-rose',number:'01',room:1,title:'The Metal Rose',ko:'메탈 로즈',image:'rose-making.webp',alt:['장갑을 낀 손으로 금속망 꽃잎을 조립하는 모습','Gloved hands assembling the metal mesh petals'],
    medium:['금속망 · 터치 · 영상 · 사운드','Metal mesh · touch · moving image · sound'], action:['10개의 금속 장미를 터치해보세요.','Touch the 10 metal roses.'],
    description:["얇은 금속망으로 빚은 꽃잎에 손길이 닿으면 영상과 소리가 달라집니다. 한 사람이 금속 꽃잎을 만지는 동안, 다른 사람은 그 손길에 따라 달라지는 빛 속을 걷습니다.", "When you touch a petal made of fine metal mesh, the image and sound change. As one person touches a petal, another walks through the changing light."],
    steps:[['10개의 금속 장미를 터치해보세요.','Touch the 10 metal roses.']],
-   caption:['작품 영상에서 발췌','Still from the moving image']},
+   caption:['작업 기록 · 금속망 꽃잎 조립','Studio detail · assembling the mesh petals']},
   {id:'mesh',number:'02',room:1,title:'Between the Light',ko:'빛 사이',image:'mesh.webp',alt:['분홍빛 영상이 여러 겹의 반투명 천을 통과하는 설치 구상도','Installation study of pink light passing through translucent fabric'],
    medium:['반투명 천 · 프로젝션','Translucent fabric · projection'],action:['천 사이를 천천히 걸어 보세요.','Walk slowly between the sheets of fabric.'],
    description:["여섯 장의 반투명 천을 지나는 빛은 서 있는 자리에 따라 다른 빛깔로 반짝입니다. 몇 걸음 옆으로 옮기면 가려졌던 색과 형상이 드러납니다.", "Light passes through six sheets of translucent fabric. Its colour shifts with your position. A few steps to the side reveal colours and shapes that were hidden from view."],
@@ -475,7 +480,7 @@ function exhibitionEntry() {
 
 function home(){
   const rooms=[1,2].map(n=>'<section class="room-index"><h2>'+roomName(n)+'</h2>'+WORKS.filter(w=>w.room===n).map(w=>'<a href="#'+w.id+'"><span class="room-num">'+w.number+'</span><span>'+workName(w)+'</span><span class="room-prompt">'+pair(w.action)+'</span></a>').join('')+'</section>').join('');
-  return '<article class="shell atlas"><div class="atlas-header"><div class="floor-code">B1 &nbsp; / &nbsp; SUPERPOSITION</div><h1>'+t('전시장 도면','Gallery map')+'</h1><p>'+t('분홍색 번호를 누르면 작품 안내가 열려요.','Tap a pink number to open a work.')+'</p></div>'+
+  return '<article class="shell atlas"><div class="atlas-header"><div class="floor-code"><a class="entry-return" href="#entry">'+icon('back')+t('입장 화면','Entrance')+'</a><span>B1</span></div><h1>'+t('전시장 도면','Gallery map')+'</h1><p>'+t('분홍색 번호를 누르면 작품 안내가 열려요.','Tap a pink number to open a work.')+'</p></div>'+
     '<div class="atlas-stage"><div class="rotor">'+galleryModel()+'</div><div class="rotate-group"><span>'+t('좌우로 밀어 회전','Swipe to rotate')+'</span><button type="button" data-angle="-1" aria-label="'+t('왼쪽으로 회전','Rotate left')+'">↶</button><button type="button" data-angle="0">'+t('원위치','Reset')+'</button><button type="button" data-angle="1" aria-label="'+t('오른쪽으로 회전','Rotate right')+'">↷</button></div></div>'+
     '<div class="room-list">'+rooms+'</div><a class="guide-rule-link" href="#visit">'+t('전시 소개와 관람 정보','About the exhibition and visiting')+'</a></article>';
 }
@@ -523,10 +528,9 @@ function detailPhotos(w){
   const wrap=el('work-photos');
   const photos=w.id==='witnessed'?[1,2,3,4].map(n=>({image:'witnessed-0'+n+'.webp',alt:workName(w)+' 0'+n,caption:workName(w)+' 0'+n})):
     [{image:w.image,alt:pair(w.alt),caption:pair(w.caption)}];
-  if(w.id==='metal-rose')photos.push({image:'rose-making.webp',alt:t('손으로 금속망 꽃잎을 조립하는 모습','Hands assembling the mesh petals'),caption:t('작업 기록 · 금속망 꽃잎 조립','Studio detail · assembling the mesh petals')});
   const i=photoIndexes[w.id]||0,photo=photos[i];
-  wrap.innerHTML='<figure class="work-figure"><div class="detail-photo" data-swipe><img src="'+files+photo.image+'" alt="'+photo.alt+'"></div><figcaption>'+photo.caption+'</figcaption></figure>'+pager(i,photos.length,t('사진 넘기기','Browse images'));
-  bindSlides(wrap,delta=>{photoIndexes[w.id]=(i+delta+photos.length)%photos.length;detailPhotos(w);});
+  wrap.innerHTML='<figure class="work-figure"><div class="detail-photo"'+(photos.length>1?' data-swipe':'')+'><img src="'+files+photo.image+'" alt="'+photo.alt+'"></div><figcaption>'+photo.caption+'</figcaption></figure>'+pager(i,photos.length,t('사진 넘기기','Browse images'));
+  if(photos.length>1)bindSlides(wrap,delta=>{photoIndexes[w.id]=(i+delta+photos.length)%photos.length;detailPhotos(w);});
 }
 function workDetail(w){
 
@@ -569,8 +573,13 @@ document.addEventListener('click',event=>{
   event.preventDefault();
   const next=routeName(link.getAttribute('href')),current=routeName(location.hash);
   if(next==='home'&&detailRoute(current)&&history.state?.origin==='guide-home'){history.back();return}
+  if(next==='entry'&&current==='home'&&history.state?.fromEntry){history.back();return}
+  if(current==='entry'&&next!=='entry'){
+    history.pushState({page:'home',fromEntry:true},'','#home');
+    if(next==='home'){render();return}
+  }
+  if(current==='home'&&next==='home'){render();return}
   if(detailRoute(next)){
-    if(current==='entry')history.replaceState({page:'home'},'','#home');
     if(detailRoute(current))history.replaceState({origin:'guide-home'},'','#'+next);
     else history.pushState({origin:'guide-home'},'','#'+next);
   }else history.replaceState({page:next},'','#'+next);
