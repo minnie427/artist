@@ -307,7 +307,35 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .art-body,.info-list{word-break:keep-all;overflow-wrap:anywhere}
 .art-photo img[src$=".svg"],.featured-photo img[src$=".svg"]{object-fit:contain;width:100%}
 .arrival-byline{text-transform:none;font-size:.9rem}
-</style></head><body><a id="skip" href="#main" class="skip">본문으로</a><header id="header"></header><main id="main" tabindex="-1"></main><footer id="foot"></footer><script>const WORKS = [
+.at-map{--guide-width:690px}
+.atlas{padding-top:1.45rem;padding-bottom:2rem}
+.atlas-header{text-align:center}
+.floor-code{color:#ff90c4;font:500 .87rem/1.5 var(--mono);letter-spacing:.09em}
+.atlas-header h1{font:400 clamp(2rem,8vw,2.55rem)/1.2 var(--sans);letter-spacing:-.055em;margin:.45rem 0}
+.atlas-header p{font-size:1rem;color:#eee5ec;line-height:1.5}
+.atlas-stage{margin:.8rem -12px 1.4rem}
+.rotor{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+.rotor:active{cursor:grabbing}
+.room-scene{display:block;width:100%;height:auto;max-height:52svh;overflow:visible}
+.art-pin{cursor:pointer;outline:none}
+.art-pin:hover .pin,.art-pin:focus-visible .pin,.art-pin:active .pin{stroke:white;fill:#ffd2e8;stroke-width:5px}
+.art-pin:hover .halo,.art-pin:focus-visible .halo{fill:#ff4794ad}
+.rotate-group{display:flex;align-items:center;justify-content:center;gap:.25rem;flex-wrap:wrap}
+.rotate-group span{font-size:.9rem;color:#e1c7d3;margin-right:.5rem}
+.rotate-group button{background:none;border:1px solid #705465;padding:0 .7rem;color:#ffabd2;min-width:44px;min-height:44px;font:500 .95rem var(--sans);border-radius:24px}
+.rotate-group button:not([data-angle="0"]){font-size:1.5rem}
+.rotate-group button:active{background:#422636}
+.room-index{margin:0 0 2rem}
+.room-index h2{color:#ffc2de;font:500 1rem/1.5 var(--sans);padding:.6rem 0;letter-spacing:.01em;border-bottom:1px solid #e28bb5}
+.room-index a{display:grid;grid-template-columns:2.6rem auto;align-items:center;column-gap:.3rem;min-height:58px;padding:.85rem 0;border-bottom:1px dotted #665561;font:500 1.19rem/1.4 var(--sans)}
+.room-index a:hover,.room-index a:focus-visible,.backlink,.room-link,.at-map .guide-lang{color:#ffaacd}
+.room-num{font:500 1.1rem/1.5 var(--mono);color:#ff88bd}
+.room-prompt{grid-column:2;font-size:1rem;color:#cfc4ca;line-height:1.54;margin-top:.15rem;word-break:keep-all}
+.atlas .guide-rule-link,.art-body .textlink{color:#ffb7d5;border-color:#d781a4}
+.detail-photo img[src$="portal.webp"]{filter:grayscale(1) url(#portal-tone)}
+@media(max-width:370px){.rotate-group span{font-size:.875rem;margin-right:.1rem}.rotate-group button{padding-inline:.48rem}}
+@media(max-height:520px){.room-scene{max-height:none;max-width:440px;margin:auto}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portal-tone" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0 .46 .88 1 1"/><feFuncG type="table" tableValues="0 .12 .24 .52 1"/><feFuncB type="table" tableValues="0 .29 .56 .79 1"/></feComponentTransfer></filter></defs></svg><a id="skip" href="#main" class="skip">본문으로</a><header id="header"></header><main id="main" tabindex="-1"></main><footer id="foot"></footer><script>const WORKS = [
   {id:'metal-rose',number:'01',room:1,title:'The Metal Rose',ko:'메탈 로즈',image:'rose-scene-3.webp',alt:['영상 속 장미꽃의 연분홍 꽃잎과 검은 집게','Pale pink petals and black clips in the rose film'],
    medium:['금속망 · 터치 · 영상 · 사운드','Metal mesh · touch · moving image · sound'], action:['10개의 금속 장미를 터치해보세요.','Touch the 10 metal roses.'],
    description:["얇은 금속망으로 빚은 꽃잎에 손길이 닿으면 영상과 소리가 달라집니다. 한 사람이 금속 꽃잎을 만지는 동안, 다른 사람은 그 손길에 따라 달라지는 빛 속을 걷습니다.", "When you touch a petal made of fine metal mesh, the image and sound change. As one person touches a petal, another walks through the changing light."],
@@ -339,89 +367,58 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
    medium:['카메라 · 실시간 트래킹 · 프로젝션','Camera · real-time tracking · projection'],action:['화면 앞에서 천천히 걸음을 옮겨 보세요.','Walk slowly in front of the projection.'],
    description:["몸의 움직임을 따라 벽에 비친 영상이 달라집니다. 두 사람이 서로 지나칠 때, 화면에서도 두 사람의 흔적이 포개집니다.", "The image on the wall changes as you move. When two people cross paths, their traces overlap on the wall."],
    steps:[["화면 앞에서 천천히 걸음을 옮겨 보세요.", "Walk slowly in front of the projection."], ["여럿이 걸으면 몸짓이 한 화면에 포개집니다.", "When several people walk together, their movements overlap on the same screen."]],
-   caption:['터치디자이너 실시간 출력 장면','Frame from the real-time output']}
+   caption:['터치디자이너 작품 화면 · 핑크 색상 편집본','TouchDesigner still · pink colour treatment']}
 ];
 </script><script>// Visitor plan, traced in metres from the gallery's Gongse-dong drawing.
-// North is up. Wall assignments follow the 11 December site update.
-// Markers show the wall or area; offsets along each wall are schematic.
-const planLocations = [
-  {id:'metal-rose', x:4.5, y:7, ko:'중앙 기둥 옆', en:'Beside the central column'},
-  {id:'mesh', x:4.45, y:2.35, ko:'갤러리 1 정면 프로젝션 벽과 반투명 천 여섯 장', en:'Front projection wall and six fabric panels'},
-  {id:'witnessed', x:7.88, y:10.1, ko:'03·04 안내판을 바라보고 왼쪽 · 액자 연작', en:'On the left as you face the 03/04 sign · framed prints'},
-  {id:'screens', x:4.55, y:12.12, ko:'03·04 안내판을 바라보고 오른쪽 · 일곱 화면', en:'On the right as you face the 03/04 sign · seven screens'},
-  {id:'screening', x:10.20, y:4.03, ko:'갤러리 1 옆 작은 방 · 75인치 화면 두 대', en:'Side room off Gallery 1 · two 75-inch screens'},
-  {id:'portal', x:-4.9, y:3.7, ko:'정면 투사 벽 앞', en:'Facing the projection wall'}
-];
-
-const wallTexts = [
-  {key:'A',x:-1.72,y:14.83,ko:'전시 소개',en:'Exhibition introduction',where:['입구 가벽 옆면','Entrance side wall']},
-  {key:'B',x:-3.62,y:15.76,ko:'전시 제목',en:'Exhibition title',where:['입구 메인 가벽','Main entrance partition']},
-  {key:'C',x:-3.35,y:12.58,ko:'《중첩》 경험하기 · QR',en:'Experience Superposition · QR',where:['입구 오른쪽 별도 벽','Separate wall on the right as you enter']},
-  {key:'D',x:.50,y:7.65,ko:'01 메탈 로즈 · 02 빛 사이',en:'01 The Metal Rose · 02 Between the Light',where:['갤러리 1 왼쪽 같은 벽','Together on the left wall of Gallery 1']},
-  {key:'E',x:8.53,y:7.45,ko:'03 목격 설명',en:'03 Witnessed label',where:['소화전 왼쪽','To the left of the fire hose cabinet']},
-  {key:'F',x:10.35,y:6.15,ko:'05 두 개의 시선',en:'05 Two Perspectives',where:['작은 방 남쪽 벽','South wall of the side room']}
-];
-const roomOf = id => WORKS.find(w=>w.id===id).room;
-function sideRoomAndLabels() {
-  const line = (x,y,angle) => '<g transform="translate('+x+' '+y+') rotate('+angle+')" class="plan-tv"><rect x="-.82" y="-.13" width="1.64" height=".26" rx=".055"/><path d="M0 .13v.20m-.25 0h.5"/></g>';
-  const signs = wallTexts.map(s=>'<g class="plan-letter" transform="translate('+s.x+' '+s.y+')"><title>'+t(s.ko,s.en)+' · '+pair(s.where)+'</title><rect x="-.45" y="-.45" width=".9" height=".9" rx=".06"/><text y=".025">'+s.key+'</text></g>').join('');
-  return line(10.35,2.18,0)+line(12.55,4.28,90)+
-    '<text x="10.63" y="4.52" class="plan-feature" text-anchor="middle">75″ × 2</text>'+signs;
-}
-function wallTextKey(){
-  return '<section class="map-list wall-text-key"><h2>'+t('벽면 안내','Wall texts')+'</h2><p>'+t('벽면 위치','Wall locations')+'</p><dl>'+
-    wallTexts.map(s=>'<div><dt><b>'+s.key+'</b>'+t(s.ko,s.en)+'</dt><dd>'+pair(s.where)+'</dd></div>').join('')+'</dl></section>';
-}
-
-function planDiagram(area) {
-  const views = ['-10.7 -1.2 24.5 18.7', '-5.65 -1.0 19.6 18.2', '-10.6 -1.0 11.4 13.8'];
-  const bounds = views[area];
-  const room = n => t('갤러리 ', 'Gallery ') + n;
-  const here = planLocations.filter(p => !area || roomOf(p.id)===area);
-  const paper = {
-    g1: 'M0 0H8.96V1.88H12.88V6.655H8.96V13.405H0Z',
-    g2: 'M-.2 0H-9.65V8.1H-8.1V11.55H-.2Z'
-  };
-  const wall = 'M-8.1 8.95V8.1H-9.65V0H-.2V9.03 M0 9.03V0H8.96V1.88H11.76 M12.88 1.88V6.655 M11.78 6.655H8.96V13.405H-2.15V16.305';
-  const label = (x,y,str,kind='room')=>'<text class="plan-'+kind+'" x="'+x+'" y="'+y+'" text-anchor="middle">'+str+'</text>';
-  const pinR = area ? .76 : 1.02;
-  function marker(p) {
-    const w=WORKS.find(w=>w.id===p.id),number=w.number,name=workName(w);
-    return '<a class="map-pin" href="#'+p.id+'" aria-label="'+number+' '+name+'"><title>'+name+'</title><g transform="translate('+p.x+' '+p.y+')"><circle class="pin-hit" r="'+(pinR*1.35)+'"/><circle r="'+pinR+'"/><text y=".02" style="font-size:'+(pinR*1.13)+'px">'+number+'</text></g></a>';
+// Orthographic cutaway. Dimensions in metres, anchored to the B1 visitor plan.
+let bearing=.265;
+function galleryModel(){
+  const a=Math.cos(bearing),b=Math.sin(bearing),round=n=>Math.round(n*10)/10;
+  const point=([x,y,z=0])=>[round(385+28.4*((x-1)*a-(y-7.2)*b)),round(308+28.4*((x-1)*b*.76+(y-7.2)*a*.76-z*.82))];
+  const pts=vs=>vs.map(v=>point(v).join(',')).join(' ');
+  const poly=(v,fill,s='none',w=1)=>'<polygon points="'+pts(v)+'" fill="'+fill+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+  const line=(v,c,w=1)=>'<polyline points="'+pts(v)+'" stroke="'+c+'" fill="none" stroke-width="'+w+'"/>';
+  const beam=(x,y,u,v,h=2.5,l=0)=>[[x,y,l],[u,v,l],[u,v,h],[x,y,h]];
+  const block=(x,y,u,v,h,l=0,top='#f2e9ef',front='#8e838e',side='#554f5c')=>
+    poly(beam(x,v,u,v,h,l),front)+poly(beam(b>0?u:x,y,b>0?u:x,v,h,l),side)+poly([[x,y,h],[u,y,h],[u,v,h],[x,v,h]],top);
+  const wall=(x,y,u,v,h=2.7)=>block(x-.095,y-.095,u+.095,v+.095,h,0,'#fff4fa','#a59ca4','#7a707e');
+  const defs='<defs><linearGradient id="slab" x2=".24" y2="1"><stop stop-color="#494150"/><stop offset="1" stop-color="#292530"/></linearGradient><linearGradient id="silk" x2=".18" y2="1"><stop stop-color="#fff3fc" stop-opacity=".9"/><stop offset=".55" stop-color="#ff85bf" stop-opacity=".75"/><stop offset="1" stop-color="#eb3284" stop-opacity=".35"/></linearGradient><radialGradient id="aura"><stop stop-color="#ff68ad" stop-opacity=".48"/><stop offset="1" stop-color="#ee4799" stop-opacity="0"/></radialGradient><linearGradient id="film"><stop stop-color="#311429"/><stop offset=".32" stop-color="#ba377f"/><stop offset=".59" stop-color="#ffb0db"/><stop offset="1" stop-color="#3b1b36"/></linearGradient></defs>';
+  const floor=[[-9.65,0],[8.96,0],[8.96,1.88],[12.88,1.88],[12.88,6.655],[8.96,6.655],[8.96,13.405],[-2.15,13.405],[-2.15,16.305],[-8.1,16.305],[-8.1,8.1],[-9.65,8.1]];
+  let out=defs;
+  floor.forEach(([x,y],i)=>{const [u,v]=floor[(i+1)%floor.length];out+=poly(beam(x,y,u,v,0,-.52),'#574958','#8c7586',.8)});
+  out+=poly(floor,'url(#slab)','#c8b5c5',1.8);
+  for(let j=1;j<=13;j++)out+=line([[j<=8?-9.6:-8,j,.01],[j>1&&j<7?12.84:8.92,j,.01]],'#ffffff14',1);
+  for(let j=-9;j<=12;j++)out+=line([[j,j>8?1.9:0,.01],[j,j>8?6.65:j===-9?8.1:j<=-3?16.3:13.4,.01]],'#ffffff15');
+  const glow=(x,y,rx,ry)=>{let [u,v]=point([x,y]);return '<ellipse cx="'+u+'" cy="'+v+'" rx="'+rx+'" ry="'+ry+'" fill="url(#aura)"/>'};
+  out+=glow(-5,2,144,53)+glow(4.4,3.2,116,75)+glow(4.5,7.7,78,44);
+  out+=wall(-9.65,0,8.96,0,3.15)+wall(-9.65,0,-9.65,8.1)+wall(8.96,0,8.96,1.88)+wall(8.96,1.88,11.76,1.88);
+  out+=poly(beam(-9.42,.115,-.42,.115,3.02,.12),'#1b1220');
+  for(let j=0;j<65;j++){let x=-9.3+j*.136;let m=1.55+.33*Math.cos(j*.21),span=.25+Math.sin(j*.34)**2*.66;out+=line([[x,.14,m-span],[x,.14,m+span]],['#ff8bc6','#ff4c9d','#f5c4e0','#b73f89'][j%4],2.8)}
+  out+=poly(beam(.18,.13,8.74,.13,2.94,.12),'url(#film)');
+  out+=wall(-.1,0,-.1,9.03,2.05);
+  for(const [x,y,d] of [[2.4,2.62,.47],[5.04,2.29,-.35],[7.64,2.98,.38],[3.7,4.32,-.56],[1.1,4.8,.35],[6.34,5.08,-.33]]){
+    out+=poly(beam(x-d,y,x+d,y+1.5,3.12,.08),'url(#silk)','#ffcee6',1.1);
+    for(let i=1;i<5;i++)out+=line([[x-d+i*d*.4,y+i*.3,3.1],[x-d+i*d*.4,y+i*.3,.1]],'#ffe1f05a',.8)
   }
-  const diagram='<svg class="floor-drawing '+(area?'detail-map':'overview-map')+'" viewBox="'+bounds+'" role="group" aria-label="'+t('지하 1층 작품 배치도','Basement exhibition floor plan')+'">'+
-    '<defs><pattern id="court-lines" width=".42" height=".42" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V.42" stroke="#686768" stroke-width=".09"/></pattern></defs>'+
-    '<g class="map-rooms"><path d="'+paper.g2+'" fill="#252526"/><path d="'+paper.g1+'" fill="#202020"/>'+
-    '<path d="M-8.1 8.95v7.355h5.95v-2.9H0V9.03H-.2V8.95Z" fill="#222223"/>'+
-    '<path d="M-6.2 7.95h4.05v3.6H-6.2z" fill="url(#court-lines)" stroke="#888488" stroke-width=".06"/>'+
-    '<path d="'+wall+'" class="walls"/><path d="M4.14 7.92h.56v.56h-.56z" fill="#8a877e"/>'+
-    '<path class="art-line" d="M-8.5 .28H-1.3" />'+
-    '<g class="fabric-lines"><path d="M1.1 4.8v1.5 M2.4 2.62v1.5 M3.7 4.32v1.5 M5.04 2.29v1.5 M6.34 5.08v1.5 M7.64 2.98v1.5"/></g></g>'+
-    (area!==1?label(-4.85,1.62,room(2)):'')+(area!==2?label(4.4,1.34,room(1)):'')+
-    (area!==1?label(-4.18,9.96,t('중정','Court'),'feature'):'')+
-    (area!==2?'<g transform="translate(6.18 7.15)" class="rose-drawing" aria-hidden="true"><path d="M-.66-.1Q-1.05-.5-.62-.79Q-.41-1.13 .01-.9Q.52-1.07 .7-.68Q1.12-.42 .82-.03Q.93.43 .51.64Q.19 1.02-.21.78Q-.69.85-.77.48Q-1.06.19-.66-.1Z"/><path d="M-.58-.23Q-.46-.81 .12-.63Q.76-.36 .55.21Q.35.73-.17.47Q-.63.26-.39-.16Q-.13-.55 .2-.24Q.49.07 .16.2L.02.13M-.7.34Q-.35.16-.4-.11M.44-.43Q.69-.53 .7-.68M.29.55Q.39.92 .08 1.18M.1 1.13Q.63 1.17 .78.81Q.25.74 .1 1.13"/></g>':'')+
-    (area!==2?'<g class="plan-monitors">'+Array.from({length:7},(_,i)=>'<path d="M'+(2.04+i*.76)+' 13.10h.59"/>').join('')+'</g><path class="art-line" d="M.18 .28h8.6"/><path class="walls" d="M-5.15 15.95h3 M-4.48 12.75h2.33"/><path d="M8.74 8.82v.56" stroke="#ca4454" stroke-width=".18"><title>FIRE HOSE</title></path>'+sideRoomAndLabels():'')+
-    here.map(marker).join('')+'</svg>';
-  return diagram;
-}
-function planPage(area) {
-  const room = n => t('갤러리 ', 'Gallery ') + n;
-  const here = planLocations.filter(p => !area || roomOf(p.id)===area);
-  const diagram = planDiagram(area);
-  function list(n){
-    const rows=here.filter(p=>roomOf(p.id)===n).map(p=>{
-      const w=WORKS.find(w=>w.id===p.id);
-      return directoryRow(w.id,w.number,workName(w),t(p.ko,p.en));
-    });
-    return '<section class="map-list"><h2>'+room(n)+'</h2>'+rows.join('')+'</section>'+(n===1?wallTextKey():'');
-  }
-  return '<article class="shell guide-page"><header class="page-intro"><p class="overline">'+t('파네시마 · 지하 1층','Panesima · B1')+'</p><h1>'+t('전시장 도면','Gallery map')+'</h1><p>'+t('도면의 번호나 아래 작품명을 누르면 관람 방법을 볼 수 있어요.','Tap a number or work title to see how to take part.')+'</p></header>'+
-    '<nav class="filters map-filters" aria-label="'+t('도면 보기','Map view')+'">'+[0,1,2].map(n=>'<a href="#map'+(n?'-'+n:'')+'" '+(n===area?'aria-current="page"':'')+'>'+(n?room(n):t('전체','Overview'))+'</a>').join('')+'</nav>'+
-    '<div class="map-layout"><figure class="map-paper">'+diagram+'<figcaption>'+(area===2?t('갤러리 2 · 작품 위치','Gallery 2 · artwork location'):t('01–06은 벽면 안내와 같은 번호입니다. A–F는 벽면 안내의 위치입니다.','01–06 match the wall labels. A–F mark the wall texts.'))+'</figcaption></figure>'+
-    '<div class="map-legend">'+(area===0?list(1)+list(2):list(area))+'</div></div></article>';
+  out+=wall(12.88,1.88,12.88,6.655,1.8)+poly(beam(9.52,2.01,11.17,2.01,1.98,.82),'#0c0710','#fef3f9',1.5)+poly(beam(12.73,3.4,12.73,5.1,1.77,.55),'#eb7db8','#fee5f7',1.5)+wall(8.96,6.655,11.78,6.655,.9);
+  out+=block(-6.2,7.95,-2.15,11.55,.12,0,'#16151a');
+  for(let i=0;i<10;i++)out+=line([[-6+i*.4,8.1,.13],[-6+i*.4,11.45,.13]],'#4d4350',1.5);
+  out+=wall(-9.65,8.1,-8.1,8.1,.85)+wall(-8.1,8.1,-8.1,8.95,.85);
+  out+=block(4.14,7.92,4.7,8.48,3.5);
+  for(let i=0;i<10;i++){let t=i*Math.PI/5,x=4.42+Math.cos(t)*1.15,y=8.2+Math.sin(t)*.91,z=1.08+.25*(i%3),[u,v]=point([x,y,z]);out+=line([[x,y,0],[x,y,z]],'#eecde0',1.5)+'<circle cx="'+u+'" cy="'+v+'" r="5" fill="#ff90c4" stroke="#fff0f9" stroke-width="1.3"/>'}
+  out+=wall(8.96,6.655,8.96,13.405,1.95);
+  for(let i=0;i<4;i++)out+=poly(beam(8.83,9.18+i,8.83,9.94+i,1.78,.66),['#f080ad','#cf72ab','#ffe2eb','#f567aa'][i],'white',1.7);
+  out+=wall(0,13.405,8.96,13.405,.88)+wall(-2.15,13.405,0,13.405,.88);
+  for(let i=0;i<7;i++){let x=1.55+i*.87;out+=poly(beam(x,13.53,x+.72,13.53,1.22+i%2*.28,.4+i%2*.4),i%2?'#ff91c1':'#8b436a','#fcdfef',1.2)}
+  out+=wall(-2.15,13.405,-2.15,16.3,.92)+wall(-5.15,15.95,-2.15,15.95,1.15)+wall(-4.48,12.75,-2.15,12.75,1.15);
+  let [ex,ey]=point([-6.55,15.5]);
+  out+='<text x="'+ex+'" y="'+(ey+67)+'" text-anchor="middle" fill="#ffc2e1" font-family="sans-serif" font-weight="bold" font-size="28">'+t('입구','Entry')+'</text>';
+  const spots=[[4.22,8.1,2.1],[4,2.65,2.05],[8.56,10.3,1.74],[4.25,13.38,.8],[10.96,4.1,1.32],[-4.95,3.34,1.22]];
+  const pins=WORKS.map((w,i)=>{let [x,y]=point(spots[i]);return '<a href="#'+w.id+'" class="art-pin" aria-label="'+w.number+' '+workName(w)+'"><g transform="translate('+x+' '+y+')"><circle r="49" fill="transparent"/><circle class="halo" r="39" fill="#f859a044"/><circle class="pin" r="32" fill="#ff8fc4" stroke="#210f1b" stroke-width="3"/><text y="11" font-family="Helvetica,Arial,sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="#1b0c17">'+w.number+'</text></g></a>'}).join('');
+  return '<svg class="room-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 770 614" role="group" aria-label="'+t('전시장 3D 도면','3D exhibition map')+'">'+out+pins+'</svg>';
 }
 </script><script>let language = 'ko';
-let room = 0, selectedWork = 0;
+
 const el=id=>document.getElementById(id);
 const t=(ko,en)=>language==='ko'?ko:en;
 const pair=p=>t(p[0],p[1]);
@@ -430,16 +427,16 @@ const iconPaths={walk:'<circle cx="14" cy="5" r="2"/><path d="m8 20 3-5-1-4 3-3 
 function icon(k){return '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[k]+'</svg>';}
 const introduction=[["끝나는 게 아쉬우면서도, 다음이 기다려지는 순간이 있습니다.", "Sometimes we wish a moment could last a little longer, even as we look forward to what comes next."], ["《중첩》은 서로 다른 감정이 한 사람 안에 동시에 머무는 순간에서 출발합니다. 무언가를 떠나보낸 뒤에도 마음은 그 자리에 남아 있지만, 그 마음이 사라져야만 새로 시작할 수 있는 건 아닙니다.", "Superposition begins with a moment when different feelings coexist within one person. Even after we let something go, part of us stays with it. A new beginning can arrive while that feeling is still here."], ["한 해의 끝에 남겨두고 싶은 마음과 새로 시작하고 싶은 마음이 겹치듯, 전시장에서는 빛과 소리, 그리고 사람들의 움직임이 서로 포개집니다.", "At the end of a year, the desire to hold on can overlap with the desire to begin again. In the gallery, light, sound and the movements of visitors overlap in much the same way."], ["같은 공간에 들어서도 모두가 같은 장면을 마주하지는 않습니다.", "We enter the same space, yet each of us encounters a different scene."], ["〈The Portal〉 앞을 걸으면 몸의 움직임에 따라 벽에 비친 영상이 달라집니다. 〈The Metal Rose〉에서는 얇은 금속망으로 빚은 꽃잎 조각에 손이 닿으면 영상과 소리가 반응합니다.", "As you walk in front of The Portal, the image on the wall changes with your movements. In The Metal Rose, a petal shaped from fine metal mesh responds to touch with image and sound."], ["한 사람이 금속 꽃잎을 만지는 동안, 다른 사람은 그 손길에 따라 달라지는 빛 속을 걷습니다. 몇 걸음 옆으로 옮기면, 표면에 반사된 빛이 다른 빛깔로 반짝입니다.", "As one person touches a metal petal, another walks through the changing light. A few steps to one side, the reflected light glints in another colour."], ["같은 빛도 몸이 놓인 자리와 시선의 각도에 따라 다른 빛깔과 형상으로 피부에 닿습니다. 같은 순간을 지나온 사람들의 기억에도, 저마다 서 있던 자리에서 본 장면이 남습니다.", "The same light falls on the skin in different colours and shapes depending on where you stand and the angle of your gaze. Each person who passed through that moment remembers the scene from where they stood."]];
 const artistBio=["서울과 멜버른을 오가며 활동하는 박지민은 생화를 만지면 빛과 소리가 반응하는 작품을 통해 인간의 감정을 탐구하는 인터랙티브 오디오비주얼 작가입니다.", "Based between Seoul and Melbourne, Minnie Park is an interactive audiovisual artist who explores human emotions through works in which living flowers respond to touch with light and sound."];
-function visit(){return '<article class="shell detail"><a class="backlink" href="#home">'+icon('back')+t('전시 홈','Exhibition home')+'</a><div class="work-split"><div class="work-text"><h1 class="display-title">'+t('전시 정보','Exhibition info')+'</h1><dl class="info-list">'+[[t('작가','Artist'),t('박지민 Minnie Park','Minnie Park')],[t('기간','Dates'),'2026.12.11 — 2027.01.24'],[t('장소','Venue'),t('파네시마 B1 · 갤러리 1, 2','Panesima B1 · Galleries 1 & 2')],[t('주소','Address'),t('경기 용인시 기흥구 탑실로35번길 59','59 Tapsil-ro 35beon-gil, Giheung-gu, Yongin')+'<br><a class="textlink" href="https://map.naver.com/p/search/%ED%8C%8C%EB%84%A4%EC%8B%9C%EB%A7%88%20%EC%9A%A9%EC%9D%B8" target="_blank" rel="noopener">'+t('네이버 지도에서 보기','View on map')+'</a>']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><a class="btn pink" href="#works">'+icon('layers')+t('작품 둘러보기','Explore the works')+'</a> <a class="btn outline" href="./qr/Homepage-QR.png" download="Panesima-Homepage-QR.png">'+t('홈페이지 QR 저장','Save guide QR')+'</a></div><figure class="poster"><img src="'+files+'poster.webp" alt="'+t('중첩 공식 전시 포스터','Official Superposition exhibition poster')+'"></figure></div><section class="exhibition-copy"><h2>'+t('《중첩: SUPERPOSITION》','Superposition')+'</h2>'+introduction.map(p=>'<p>'+pair(p)+'</p>').join('')+'<h2>'+t('박지민 Minnie Park','Minnie Park')+'</h2><p>'+pair(artistBio)+'</p></section></article>';}
+function visit(){return '<article class="shell detail"><a class="backlink" href="#home">'+icon('back')+t('전시 홈','Exhibition home')+'</a><div class="work-split"><div class="work-text"><h1 class="display-title">'+t('전시 정보','Exhibition info')+'</h1><dl class="info-list">'+[[t('작가','Artist'),t('박지민 Minnie Park','Minnie Park')],[t('기간','Dates'),'2026.12.11 — 2027.01.24'],[t('장소','Venue'),t('파네시마 B1 · 갤러리 1, 2','Panesima B1 · Galleries 1 & 2')],[t('주소','Address'),t('경기 용인시 기흥구 탑실로35번길 59','59 Tapsil-ro 35beon-gil, Giheung-gu, Yongin')+'<br><a class="textlink" href="https://map.naver.com/p/search/%ED%8C%8C%EB%84%A4%EC%8B%9C%EB%A7%88%20%EC%9A%A9%EC%9D%B8" target="_blank" rel="noopener">'+t('네이버 지도에서 보기','View on map')+'</a>']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><a class="btn pink" href="#home">'+icon('layers')+t('전시장 도면','Gallery map')+'</a> <a class="btn outline" href="./qr/Homepage-QR.png" download="Panesima-Homepage-QR.png">'+t('홈페이지 QR 저장','Save guide QR')+'</a></div><figure class="poster"><img src="'+files+'poster.webp" alt="'+t('중첩 공식 전시 포스터','Official Superposition exhibition poster')+'"></figure></div><section class="exhibition-copy"><h2>'+t('《중첩: SUPERPOSITION》','Superposition')+'</h2>'+introduction.map(p=>'<p>'+pair(p)+'</p>').join('')+'<h2>'+t('박지민 Minnie Park','Minnie Park')+'</h2><p>'+pair(artistBio)+'</p></section></article>';}
 
 const workName = w => t(w.ko,w.title);
 const roomName = n => t('갤러리 ','Gallery ')+n;
 function header(route) {
-  const active=route.startsWith('map')?'map':(['home','entry','visit'].includes(route)?route:'works');
-  const nav=[['home','전시 가이드','Exhibition guide'],['works','작품 목록','Works'],['map','전시장 도면','Gallery map'],['visit','관람 정보','Visit information']];
+  const active=route;
+  const nav=[['home','전시장 도면','Gallery map'],['visit','전시 소개와 관람 정보','About and visit'],['entry','입장 화면','Entrance']];
   const links=nav.map(([id,ko,en])=>`<a href="#${id}" ${id===active?'aria-current="page"':''}>${t(ko,en)}</a>`).join('');
   el('header').innerHTML=`<div class="guide-bar">
-    <a class="wordmark" href="#entry" aria-label="${t('입장 화면','Exhibition entrance')}"><span>SUPERPOSITION</span><span>2026</span></a>
+    <a class="wordmark" href="#home" aria-label="${t('전시장 도면','Gallery map')}"><span>SUPERPOSITION</span><span>2026</span></a>
     <div class="global-actions"><button class="guide-lang" aria-label="${t('Switch to English','한국어로 보기')}">${t('KO / EN','EN / KO')}</button>
     <button class="rose-menu-button" aria-label="${t('장미 메뉴 열기','Open rose menu')}" aria-haspopup="dialog"><span class="rose-mark" aria-hidden="true"><img src="./media/funeral-rose.webp" alt=""></span></button></div>
     <dialog class="rose-menu" aria-labelledby="menu-title"><div class="rose-menu-head"><h2 id="menu-title">${t('전시 메뉴','Exhibition menu')}</h2><button class="menu-close" aria-label="${t('메뉴 닫기','Close menu')}" autofocus>×</button></div><nav class="rose-menu-nav">${links}</nav></dialog>
@@ -468,23 +465,30 @@ function exhibitionEntry() {
   </article>`;
 }
 
-function workRow(w){return directoryRow(w.id,w.number,workName(w),w.id==='screening'?t('작은 방','Side room'):roomName(w.room))}
-function directoryRow(id,number,name,note) {
-  return '<a class="directory-row" href="#'+id+'"><span class="directory-name">'+(number?'<small>'+number+'</small> ':'')+name+'</span><span class="directory-note">'+note+'</span>'+icon('next')+'</a>';
+function home(){
+  const rooms=[1,2].map(n=>'<section class="room-index"><h2>'+roomName(n)+'</h2>'+WORKS.filter(w=>w.room===n).map(w=>'<a href="#'+w.id+'"><span class="room-num">'+w.number+'</span><span>'+workName(w)+'</span><span class="room-prompt">'+pair(w.action)+'</span></a>').join('')+'</section>').join('');
+  return '<article class="shell atlas"><div class="atlas-header"><div class="floor-code">B1 &nbsp; / &nbsp; SUPERPOSITION</div><h1>'+t('전시장 도면','Gallery map')+'</h1><p>'+t('분홍색 번호를 누르면 작품 안내가 열려요.','Tap a pink number to open a work.')+'</p></div>'+
+    '<div class="atlas-stage"><div class="rotor">'+galleryModel()+'</div><div class="rotate-group"><span>'+t('좌우로 밀어 회전','Swipe to rotate')+'</span><button type="button" data-angle="-1" aria-label="'+t('왼쪽으로 회전','Rotate left')+'">↶</button><button type="button" data-angle="0">'+t('원위치','Reset')+'</button><button type="button" data-angle="1" aria-label="'+t('오른쪽으로 회전','Rotate right')+'">↷</button></div></div>'+
+    '<div class="room-list">'+rooms+'</div><a class="guide-rule-link" href="#visit">'+t('전시 소개와 관람 정보','About the exhibition and visiting')+'</a></article>';
 }
-function home() {
-  const rows=WORKS.map(workRow);
-  return `<article class="shell guide-home">
-    <header class="project-intro"><p class="micro-label" lang="en">Superposition / Minnie Park</p><h1 id="exhibition-title">${t('중첩','Superposition')}</h1>
-      <p class="home-thesis">${t('무언가를 떠나보낸 뒤에도 마음은 그 자리에 남아 있지만, 그 마음이 사라져야만 새로 시작할 수 있는 건 아닙니다.','Even after we let something go, part of us stays with it. A new beginning can arrive while that feeling is still here.')}</p>
-      <a class="guide-rule-link" href="#visit">${t('전시에 대하여','About the exhibition')}</a>
-    </header>
-    <section class="guide-map"><h2>${t('전시장 도면','Gallery map')}</h2>${planDiagram(0)}<a class="guide-rule-link" href="#map">${t('도면 크게 보기','Open gallery map')}</a></section>
-    <section class="home-index"><h2>${t('《중첩》 경험하기','Experience Superposition')}</h2>${rows.join('')}</section>
-    <div class="home-actions"><a class="primary-action" href="#works">${t('작품 둘러보기','Explore the works')}</a></div>
-  </article>`;
+function bindMap(){
+  const rotor=document.querySelector('.rotor');if(!rotor)return;
+  let drag=null,swiped=false;
+  const draw=value=>{bearing=Math.min(.36,Math.max(-.30,value));rotor.innerHTML=galleryModel()};
+  document.querySelectorAll('[data-angle]').forEach(btn=>btn.onclick=()=>{let n=Number(btn.dataset.angle);draw(n?bearing+n*.135:.265)});
+  rotor.addEventListener('pointerdown',e=>{if(e.isPrimary && e.button===0){swiped=false;drag={x:e.clientX,y:e.clientY,a:bearing,id:e.pointerId}}});
+  rotor.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!swiped&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>7){drag=null;return}
+    if(!swiped&&Math.abs(dx)<7)return;
+    if(!swiped){swiped=true;rotor.setPointerCapture(e.pointerId)}
+    draw(drag.a+dx/rotor.clientWidth*1.3);
+  });
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])rotor.addEventListener(name,e=>{if(drag&&e.pointerId===drag.id)drag=null});
+  rotor.addEventListener('click',e=>{if(swiped&&e.detail){e.preventDefault();e.stopPropagation();swiped=false}},true);
 }
-function breadcrumb(){return '<a class="backlink" href="#works">'+icon('back')+t('작품 목록','Works')+'</a>';}
+function breadcrumb(){return '<a class="backlink" href="#home">'+icon('back')+t('전시장 도면으로','Back to gallery map')+'</a>';}
 function pager(index,count,subject){
   if(count<2)return '';
   return '<div class="pager" role="group" aria-label="'+subject+'"><button data-step="-1">'+icon('back')+t('이전','Previous')+'</button><span aria-live="polite" aria-atomic="true">'+(index+1)+' / '+count+'</span><button data-step="1">'+t('다음','Next')+icon('next')+'</button></div>';
@@ -506,33 +510,6 @@ function bindSlides(container,change) {
   };
   panel.onclick=e=>{if(swiped)e.preventDefault();};
 }
-function works(){
-  return '<article class="shell guide-page"><header class="page-intro"><h1>'+t('《중첩》 경험하기','Experience Superposition')+'</h1></header><div class="filters" role="group" aria-label="'+t('전시실 선택','Filter by gallery')+'">'+[0,1,2].map(n=>'<button data-room="'+n+'" aria-pressed="'+(room===n)+'">'+(n?roomName(n):t('전체','All'))+'</button>').join('')+'</div><div class="browse-layout"><div id="featured"></div><section class="browse-list"><h2>'+t('작품 목록','All works')+'</h2>'+WORKS.filter(w=>!room||w.room===room).map(workRow).join('')+'<a class="textlink" href="#map'+(room?'-'+room:'')+'">'+t('도면에서 위치 보기','See locations on the map')+'</a></section></div></article>';
-}
-function feature(){
-  const choices=WORKS.filter(w=>!room||w.room===room);
-  const w=choices[selectedWork]||choices[0];
-  const wrap=el('featured');
-  wrap.innerHTML=`<figure class="feature-figure">
-    <figcaption>
-      <span class="overline">${roomName(w.room)} · ${t('작품 ','Work ')}${w.number}</span>
-      <h2><a href="#${w.id}">${workName(w)}</a></h2>
-      <p>${pair(w.action)}</p>
-    </figcaption>
-    <a href="#${w.id}" class="featured-photo" data-swipe aria-label="${workName(w)} · ${t('작품 안내 보기','Open work guide')}"><img src="${files+w.image}" alt="${pair(w.alt)}"></a>
-    <div class="feature-credit">${pair(w.caption)}</div>
-    ${pager(selectedWork,choices.length,t('작품 넘기기','Browse works'))}
-    <a class="textlink" href="#${w.id}">${t('작품 안내 보기','Open work guide')}</a>
-  </figure>`;
-  bindSlides(wrap,delta=>{selectedWork=(selectedWork+delta+choices.length)%choices.length;feature();});
-}
-function bindWorks(){
-  feature();
-  document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{
-    room=Number(b.dataset.room);selectedWork=0;el('main').innerHTML=works();bindWorks();
-    document.querySelector('[data-room="'+room+'"]').focus({preventScroll:true});
-  });
-}
 const photoIndexes={};
 function detailPhotos(w){
   const wrap=el('work-photos');
@@ -544,29 +521,53 @@ function detailPhotos(w){
   bindSlides(wrap,delta=>{photoIndexes[w.id]=(i+delta+photos.length)%photos.length;detailPhotos(w);});
 }
 function workDetail(w){
-  const next=WORKS[(WORKS.indexOf(w)+1)%WORKS.length];
-  return '<article class="shell guide-page">'+breadcrumb()+'<div class="art-layout"><header class="art-heading"><p class="overline"><a class="room-link" href="#map-'+w.room+'">'+roomName(w.room)+'</a> · '+t('작품 ','Work ')+w.number+'</p><h1>'+workName(w)+'</h1>'+(language==='ko'?'<p class="english-title" lang="en">'+w.title+'</p>':'')+'</header><div class="art-photo" id="work-photos"></div><div class="art-body"><section><h2>'+t(['witnessed','screens','screening'].includes(w.id)?'감상 방법':'참여 방법',['witnessed','screens','screening'].includes(w.id)?'How to look':'How to take part')+'</h2><ol class="steps">'+w.steps.map(s=>'<li>'+pair(s)+'</li>').join('')+'</ol>'+'</section><section><h2>'+t('작품에 대하여','About the work')+'</h2><p class="lead">'+pair(w.description)+'</p><p class="subtitle">'+pair(w.medium)+'</p></section><a class="textlink" href="#map-'+w.room+'">'+t('도면에서 위치 보기','See gallery map')+'</a></div></div><div class="next-work"><span>'+t('다음 작품','Next work')+'</span><a href="#'+next.id+'">'+workName(next)+icon('next')+'</a></div></article>';
-}
-function render(move=true){
 
-  let route=location.hash.slice(1)||'entry';
-  if(route==='capture'){route='metal-rose';history.replaceState(null,'','#metal-rose')}
-  const w=WORKS.find(w=>w.id===route);
-  const map=['map','map-1','map-2'].includes(route);
-  if(!w&&!map&&!['entry','home','works','visit'].includes(route))route='home';
+  return '<article class="shell guide-page">'+breadcrumb()+'<div class="art-layout"><header class="art-heading"><p class="overline"><a class="room-link" href="#home">'+roomName(w.room)+'</a> · '+t('작품 ','Work ')+w.number+'</p><h1>'+workName(w)+'</h1>'+(language==='ko'?'<p class="english-title" lang="en">'+w.title+'</p>':'')+'</header><div class="art-photo" id="work-photos"></div><div class="art-body"><section><h2>'+t(['witnessed','screens','screening'].includes(w.id)?'감상 방법':'참여 방법',['witnessed','screens','screening'].includes(w.id)?'How to look':'How to take part')+'</h2><ol class="steps">'+w.steps.map(s=>'<li>'+pair(s)+'</li>').join('')+'</ol>'+'</section><section><h2>'+t('작품에 대하여','About the work')+'</h2><p class="lead">'+pair(w.description)+'</p><p class="subtitle">'+pair(w.medium)+'</p></section></div></div><a class="guide-rule-link" href="#home">'+t('전시장 도면으로','Back to gallery map')+'</a></article>';
+}
+const routeName=hash=>{
+  const id=hash.slice(1);
+  if(!id||id==='entry')return 'entry';
+  if(id==='capture')return 'metal-rose';
+  return id==='visit'||WORKS.some(w=>w.id===id)?id:'home';
+};
+const detailRoute=r=>r!=='home'&&r!=='entry';
+function render(move=true){
+  const route=routeName(location.hash),w=WORKS.find(w=>w.id===route);
   document.body.classList.toggle('entry-open',route==='entry');
+  document.body.classList.toggle('at-map',route==='home');
   header(route);document.documentElement.lang=language;
-  const titles={entry:t('중첩 · 전시 입장','Superposition · Exhibition entrance'),home:t('중첩','Superposition'),works:t('《중첩》 경험하기','Experience Superposition'),visit:t('전시 정보','Exhibition info')};
-  document.title=(w?workName(w):map?t('전시장 도면','Gallery map'):titles[route])+' · Minnie Park';
+  const titles={entry:t('중첩 · 전시 입장','Superposition · Exhibition entrance'),home:t('전시장 도면','Gallery map'),visit:t('전시 정보','Exhibition info')};
+  document.title=(w?workName(w):titles[route])+' · Minnie Park';
   const main=el('main');
   if(route==='entry')main.innerHTML=exhibitionEntry();
   else if(w){main.innerHTML=workDetail(w);detailPhotos(w);}
-  else if(map){main.innerHTML=planPage(Number(route.split('-')[1]||0));}
-  else if(route==='works'){main.innerHTML=works();bindWorks();}
-  else main.innerHTML=route==='visit'?visit():home();
+  else if(route==='visit')main.innerHTML=visit();
+  else {main.innerHTML=home();bindMap()}
   if(move){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true});}
 }
-addEventListener('hashchange',()=>render());
-render(false);
+function syncRoute(){
+  const r=routeName(location.hash);
+  if(detailRoute(r)&&history.state?.origin!=='guide-home'){
+    history.replaceState({page:'home'},'','#home');
+    history.pushState({origin:'guide-home'},'','#'+r);
+  }else if(location.hash&&location.hash!=='#'+r)history.replaceState(history.state,'','#'+r);
+  render();
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+document.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  const link=event.target.closest('a[href^="#"]');
+  if(!link||link.id==='skip')return;
+  event.preventDefault();
+  const next=routeName(link.getAttribute('href')),current=routeName(location.hash);
+  if(next==='home'&&detailRoute(current)&&history.state?.origin==='guide-home'){history.back();return}
+  if(detailRoute(next)){
+    if(current==='entry')history.replaceState({page:'home'},'','#home');
+    if(detailRoute(current))history.replaceState({origin:'guide-home'},'','#'+next);
+    else history.pushState({origin:'guide-home'},'','#'+next);
+  }else history.replaceState({page:next},'','#'+next);
+  render();
+});
+addEventListener('hashchange',syncRoute);
+syncRoute();
 </script></body></html>
-
