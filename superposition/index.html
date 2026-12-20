@@ -237,9 +237,9 @@ body{font-family:var(--sans);padding:0;background:var(--paper)}
 .guide-lang,.rose-menu-button{min-height:44px;background:none;border:0;color:#fff;padding:0;cursor:pointer}
 .guide-lang{font:500 .88rem/1.3 var(--mono);letter-spacing:.07em}
 .rose-menu-button{position:relative;display:grid;place-items:center;width:44px}
-.rose-mark{position:relative;display:block;width:40px;height:40px;overflow:hidden}
+.rose-mark{--cover-pink:#f429e1;isolation:isolate;position:relative;display:block;width:40px;height:40px;overflow:hidden}
 .rose-mark img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:190%;max-width:none;filter:grayscale(1) contrast(1.18) brightness(.88)}
-.rose-mark::after{content:"";position:absolute;inset:0;background:#f25c94;mix-blend-mode:color;opacity:.82;mask:url("./media/funeral-rose.webp") center top / 190% auto no-repeat}
+.rose-mark::after{content:"";position:absolute;inset:0;background:var(--cover-pink);mix-blend-mode:color;opacity:1;-webkit-mask:url("./media/funeral-rose.webp") center top / 190% auto no-repeat;mask:url("./media/funeral-rose.webp") center top / 190% auto no-repeat}
 .rose-menu{position:fixed;inset:0;margin:0 auto;border:0;width:min(100%,var(--guide-width));max-width:none;height:100%;max-height:100%;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 25px 28px;background:#111;color:#fff}
 .rose-menu::backdrop{background:#000a;backdrop-filter:blur(12px)}
 body:has(.rose-menu[open]){overflow:hidden}
@@ -259,7 +259,7 @@ body:has(.rose-menu[open]){overflow:hidden}
 .arrival-byline{margin:0 auto 28px;text-align:center;font:400 .85rem/1.5 var(--mono);letter-spacing:.1em}
 .arrival-asset{position:relative;overflow:hidden;width:100%;aspect-ratio:1;margin:24px 0;border:1px dotted #fff;background:#111}
 .arrival-asset img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.arrival-summary{margin:28px 0 0;padding:22px 0;border-block:1px solid #fff;font-size:1.05rem;line-height:1.7}
+.arrival-summary{text-align:center;margin:28px 0 0;padding:22px 0;border-block:1px solid #fff;font-size:1.05rem;line-height:1.7}
 .arrival-summary p+p{font-family:var(--mono);font-size:.94rem;letter-spacing:.02em;margin-top:.3rem}
 .arrival-dock{position:fixed;z-index:15;bottom:0;left:0;right:0;background:#111;padding:12px 25px max(12px,env(safe-area-inset-bottom))}
 .primary-action,.btn.pink,.btn.outline{display:flex;align-items:center;justify-content:center;gap:24px;min-height:58px;border:1px solid #fff;border-radius:0;background:#111;color:#fff;text-align:center;font:600 1rem/1.5 var(--mono);letter-spacing:.035em;padding:.6rem 1.1rem}
@@ -348,13 +348,24 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .entry-return{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:#ffacd2;font:600 1.125rem/1.45 var(--sans);letter-spacing:normal}
 .entry-return .icon{width:1rem;height:1rem}
 .entry-return:hover,.entry-return:focus-visible{text-decoration:underline}
-.detail-photo img[src$="seven-screens-installation.webp"]{aspect-ratio:3/4;max-height:min(44rem,76vh);width:auto;max-width:100%;margin-inline:auto}
+.visit-contact{border-block:1px solid var(--rule);padding:1.35rem 0;margin:0 0 1.65rem;word-break:keep-all;overflow-wrap:anywhere}
+.visit-contact h2{font-size:1.45rem;line-height:1.35;font-weight:700}
+.visit-contact p{font-size:1.1875rem;line-height:1.65;font-weight:500;margin:.6rem 0 .4rem}
+.visit-contact .textlink{display:block;line-height:1.5;padding:.6rem 0;color:#f790ec}
+.bts-example{margin:1.6rem auto 0}
+.bts-example img,.video-monitor img{display:block;width:100%;height:auto}
+.paired-screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);padding:clamp(28px,5vw,64px) 3%;align-items:center;background:linear-gradient(155deg,#30242f,#1c161d 62%,#291a23)}
+.video-monitor{padding:clamp(4px,.6vw,7px);background:#070608;border:1px solid #887680;box-shadow:0 7px 14px #0009}
+.video-monitor img{aspect-ratio:16/9;object-fit:contain;background:#000}
+@media(min-width:581px){.paired-screens{width:min(92vw,850px);position:relative;left:50%;transform:translateX(-50%)}}
+@media(max-width:580px){.paired-screens{grid-template-columns:1fr;gap:18px;padding:18px 4%}}
+.detail-photo img[src$="-installation.webp"]{aspect-ratio:3/4;max-height:min(44rem,76vh);width:auto;max-width:100%;margin-inline:auto}
 </style></head><body><a id="skip" href="#main" class="skip">본문으로</a><header id="header"></header><main id="main" tabindex="-1"></main><footer id="foot"></footer><script>const WORKS = [
-  {id:'metal-rose',number:'01',room:1,title:'The Metal Rose',ko:'메탈 로즈',image:'rose-making.webp',alt:['장갑을 낀 손으로 금속망 꽃잎을 조립하는 모습','Gloved hands assembling the metal mesh petals'],
+  {id:'metal-rose',number:'01',room:1,title:'The Metal Rose',ko:'메탈 로즈',image:'metal-rose-installation.webp',alt:['분홍빛과 초록빛 영상이 비치는 금속망 장미와 반투명 천','Metal mesh roses and translucent fabric lit by pink and green projections'],
    medium:['금속망 · 터치 · 영상 · 사운드','Metal mesh · touch · moving image · sound'], action:['10개의 금속 장미를 터치해보세요.','Touch the 10 metal roses.'],
    description:["얇은 금속망으로 빚은 꽃잎에 손길이 닿으면 영상과 소리가 달라집니다. 한 사람이 금속 꽃잎을 만지는 동안, 다른 사람은 그 손길에 따라 달라지는 빛 속을 걷습니다.", "When you touch a petal made of fine metal mesh, the image and sound change. As one person touches a petal, another walks through the changing light."],
    steps:[['10개의 금속 장미를 터치해보세요.','Touch the 10 metal roses.']],
-   caption:['작업 기록 · 금속망 꽃잎 조립','Studio detail · assembling the mesh petals']},
+   caption:['〈메탈 로즈〉 설치 전경','The Metal Rose · Installation view']},
   {id:'mesh',number:'02',room:1,title:'Between the Light',ko:'빛 사이',image:'mesh.webp',alt:['분홍빛 영상이 여러 겹의 반투명 천을 통과하는 설치 구상도','Installation study of pink light passing through translucent fabric'],
    medium:['반투명 천 · 프로젝션','Translucent fabric · projection'],action:['천 사이를 천천히 걸어 보세요.','Walk slowly between the sheets of fabric.'],
    description:["여섯 장의 반투명 천을 지나는 빛은 서 있는 자리에 따라 다른 빛깔로 반짝입니다. 몇 걸음 옆으로 옮기면 가려졌던 색과 형상이 드러납니다.", "Light passes through six sheets of translucent fabric. Its colour shifts with your position. A few steps to the side reveal colours and shapes that were hidden from view."],
@@ -372,12 +383,14 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
           ['한 걸음 뒤로 물러서서 일곱 화면을 함께 바라보세요.','Take a step back to see all seven screens together.']],
    description:['크기와 방향이 다른 일곱 화면이 한 벽에서 하나의 장면을 이룹니다. 네 편의 영상 중 두 편은 〈The Meta Rose〉 작품 영상입니다. 나머지 두 편에는 마네킹과 금속 장미의 제작 과정이 각각 담겨 있습니다.','Seven screens of different sizes and orientations form a single scene on one wall. Two of the four videos are from The Meta Rose. The two behind-the-scenes videos follow the making of the mannequin and the metal roses, respectively.'],
    medium:['일곱 화면 · 마네킹 · 케이블 · 버튼 4개 · 영상 4편','Seven screens · mannequin · cables · four buttons · four videos'],caption:['〈메타스크린〉 설치 전경','Seven Screens · Installation view']},
-  {id:'screening',number:'05',room:1,title:'Two Perspectives',ko:'두 개의 시선',image:'two.svg',
-   alt:['나란히 그린 두 대의 대형 화면 도식','Illustration of two large screens'],
+  {id:'screening',number:'05',room:1,title:'Two Perspectives',ko:'두 개의 시선',panels:[
+     {image:'perspectives-left.webp',alt:['분홍색과 연두색이 물결처럼 겹친 영상','Rippling layers of pink and pale green']},
+     {image:'perspectives-right.webp',alt:['장미 위에 흰 사각형과 ‘듣고 싶은 이 말을 해주겠다’라는 자막이 겹친 영상','A rose overlaid with white rectangles and Korean subtitles']}
+   ],
    action:['두 화면을 찬찬히 바라보세요.','Take your time looking at both screens.'],
    steps:[['두 화면에 흐르는 장면을 찬찬히 바라보세요.','Take your time watching the scenes unfold on both screens.']],
-   description:['갤러리 1 옆 작은 방에 두 개의 대형 화면이 있습니다. 한 화면에서 다른 화면으로 시선을 옮겨 보세요.','In the small room beside Gallery 1, two large screens share the space. Let your gaze move from one screen to the other.'],
-   medium:['75인치 화면 두 대 · 영상','Two 75-inch screens · moving image'],caption:['두 화면의 구성 예시','Two screens · schematic view']},
+   description:['〈목격〉이 걸린 벽을 따라 열린 통로로 들어가면 작은 방에 두 개의 대형 화면이 있습니다. 한 화면에서 다른 화면으로 시선을 옮겨 보세요.','Follow the wall of Witnessed prints through the open passage to a small room with two large screens. Let your gaze move from one screen to the other.'],
+   medium:['75인치 화면 두 대 · 영상','Two 75-inch screens · moving image'],caption:['〈두 개의 시선〉 영상 스틸','Two Perspectives · Video stills']},
   {id:'portal',number:'06',room:2,title:'The Portal',ko:'더 포털',image:'portal-pink.webp',alt:['분홍빛 인물의 윤곽 위로 흑백 영상 조각과 꽃, 좌표가 겹쳐진 화면','Pink silhouettes overlaid with black-and-white video fragments, flowers and coordinates'],
    medium:['카메라 · 실시간 트래킹 · 프로젝션','Camera · real-time tracking · projection'],action:['화면 앞에서 천천히 걸음을 옮겨 보세요.','Walk slowly in front of the projection.'],
    description:["몸의 움직임을 따라 벽에 비친 영상이 달라집니다. 두 사람이 서로 지나칠 때, 화면에서도 두 사람의 흔적이 포개집니다.", "The image on the wall changes as you move. When two people cross paths, their traces overlap on the wall."],
@@ -399,14 +412,14 @@ function galleryModel(){
   const wall=(x,y,u,v,h=2.7)=>block(x-.095,y-.095,u+.095,v+.095,h,0,'#fff4fa','#a59ca4','#7a707e');
   const defs='<defs><linearGradient id="slab" x2=".24" y2="1"><stop stop-color="#494150"/><stop offset="1" stop-color="#292530"/></linearGradient><linearGradient id="silk" x2=".18" y2="1"><stop stop-color="#fff3fc" stop-opacity=".9"/><stop offset=".55" stop-color="#ff85bf" stop-opacity=".75"/><stop offset="1" stop-color="#eb3284" stop-opacity=".35"/></linearGradient><radialGradient id="aura"><stop stop-color="#ff68ad" stop-opacity=".48"/><stop offset="1" stop-color="#ee4799" stop-opacity="0"/></radialGradient><linearGradient id="film"><stop stop-color="#311429"/><stop offset=".32" stop-color="#ba377f"/><stop offset=".59" stop-color="#ffb0db"/><stop offset="1" stop-color="#3b1b36"/></linearGradient></defs>';
   const floor=[[-9.65,0],[8.96,0],[8.96,1.88],[12.88,1.88],[12.88,6.655],[8.96,6.655],[8.96,13.405],[-2.15,13.405],[-2.15,16.305],[-8.1,16.305],[-8.1,8.1],[-9.65,8.1]];
-  let out=defs;
+  let out=defs+'<defs><linearGradient id="wireBloom" x2=".65" y2="1"><stop stop-color="#fff5f9"/><stop offset=".23" stop-color="#fc99c3"/><stop offset=".45" stop-color="#81235f"/><stop offset=".69" stop-color="#fc66b2"/><stop offset=".9" stop-color="#ffc7dd"/><stop offset="1" stop-color="#92e4d9"/></linearGradient></defs>';
   floor.forEach(([x,y],i)=>{const [u,v]=floor[(i+1)%floor.length];out+=poly(beam(x,y,u,v,0,-.52),'#574958','#8c7586',.8)});
   out+=poly(floor,'url(#slab)','#c8b5c5',1.8);
   for(let j=1;j<=13;j++)out+=line([[j<=8?-9.6:-8,j,.01],[j>1&&j<7?12.84:8.92,j,.01]],'#ffffff14',1);
   for(let j=-9;j<=12;j++)out+=line([[j,j>8?1.9:0,.01],[j,j>8?6.65:j===-9?8.1:j<=-3?16.3:13.4,.01]],'#ffffff15');
   const glow=(x,y,rx,ry)=>{let [u,v]=point([x,y]);return '<ellipse cx="'+u+'" cy="'+v+'" rx="'+rx+'" ry="'+ry+'" fill="url(#aura)"/>'};
   out+=glow(-5,2,144,53)+glow(4.4,3.2,116,75)+glow(4.5,7.7,78,44);
-  out+=wall(-9.65,0,8.96,0,3.15)+wall(-9.65,0,-9.65,8.1)+wall(8.96,0,8.96,1.88)+wall(8.96,1.88,11.76,1.88);
+  out+=wall(-9.65,0,8.96,0,3.15)+wall(-9.65,0,-9.65,8.1)+wall(8.96,0,8.96,1.88)+wall(8.96,1.88,12.88,1.88);
   out+=poly(beam(-9.42,.115,-.42,.115,3.02,.12),'#1b1220');
   for(let j=0;j<65;j++){let x=-9.3+j*.136;let m=1.55+.33*Math.cos(j*.21),span=.25+Math.sin(j*.34)**2*.66;out+=line([[x,.14,m-span],[x,.14,m+span]],['#ff8bc6','#ff4c9d','#f5c4e0','#b73f89'][j%4],2.8)}
   out+=poly(beam(.18,.13,8.74,.13,2.94,.12),'url(#film)');
@@ -419,27 +432,54 @@ function galleryModel(){
     for(let i=1;i<5;i++)out+=line([[x,start+i*.36,3.12],[x,start+i*.36,.08]],'#ffe1f055',.8);
     out+=line([[x,start,3.12],[x,end,3.12]],'#fff4fa',2)+'</g>';
   }
-  out+=wall(12.88,1.88,12.88,6.655,1.8)+poly(beam(9.52,2.01,11.17,2.01,1.98,.82),'#0c0710','#fef3f9',1.5)+poly(beam(12.73,3.4,12.73,5.1,1.77,.55),'#eb7db8','#fee5f7',1.5)+wall(8.96,6.655,11.78,6.655,.9);
+  out+=wall(12.88,1.88,12.88,6.655,1.8)+poly(beam(9.52,2.01,11.17,2.01,1.98,.82),'#0c0710','#fef3f9',1.5)+poly(beam(12.73,3.4,12.73,5.1,1.77,.55),'#eb7db8','#fee5f7',1.5)+wall(8.96,6.655,12.88,6.655,.9);
+  // A continuation of the print wall with an open passage at its far end.
+  out+='<g class="screening-partition">'+wall(8.96,4.2,8.96,6.655,1.02)+'</g>';
+  out+=line([[8.25,2.64,.04],[9.56,2.64,.04]],'#ffb5d8',2.6)+line([[9.18,2.38,.04],[9.56,2.64,.04],[9.18,2.94,.04]],'#ffb5d8',2.6);
   out+=block(-6.2,7.95,-2.15,11.55,.12,0,'#16151a');
   for(let i=0;i<10;i++)out+=line([[-6+i*.4,8.1,.13],[-6+i*.4,11.45,.13]],'#4d4350',1.5);
   out+=wall(-9.65,8.1,-8.1,8.1,.85)+wall(-8.1,8.1,-8.1,8.95,.85);
+  // Sort the ten folded mesh flowers by depth as the plan turns.
+  const blooms=Array.from({length:10},(_,i)=>{
+    const t=i*Math.PI/5, x=4.42+Math.cos(t)*(1.65+.12*(i%2)), y=8.14+Math.sin(t)*1.12;
+    return {x,y,i,depth:point([x,y])[1]};
+  }).sort((p,q)=>p.depth-q.depth);
+  const bloom=({x,y,i})=>{
+    const z=.88+.22*((i*7)%4),[u,v]=point([x,y,z]),scale=.8+.075*(i%4);
+    return line([[x,y,0],[x,y,z]],'#dbafcf',1.3)+'<g class="mesh-rose" transform="translate('+u+' '+v+') rotate('+(i*17%39-19)+') scale('+scale+')">'+
+      '<path d="M-12 1Q-14-4-8-5Q-6-12 0-8Q4-11 8-5Q15-4 11 3C10 8 5 6 2 9Q-5 10-7 6Q-12 6-12 1Z" fill="url(#wireBloom)" stroke="#ffe0ef" stroke-width="1.3"/>'+
+      '<path d="M-11-2Q-5-1-3 5Q3 9 8 1L11-3M-7-5Q-8 2 0 3Q7 3 7-4Q4-8-1-6Q-7-4-3 0Q2 3 4-2Q2-5-1-2" fill="none" stroke="#551139" stroke-width="1.45" stroke-linecap="round"/>'+
+      '<path d="M-10 3Q-4 0 0 4T10 1M-6-5Q0-8 4-3" fill="none" stroke="#fff5fa" stroke-width="1.2"/></g>';
+  };
   out+=block(4.14,7.92,4.7,8.48,3.5);
-  for(let i=0;i<10;i++){let t=i*Math.PI/5,x=4.42+Math.cos(t)*1.15,y=8.2+Math.sin(t)*.91,z=1.08+.25*(i%3),[u,v]=point([x,y,z]);out+=line([[x,y,0],[x,y,z]],'#eecde0',1.5)+'<circle cx="'+u+'" cy="'+v+'" r="5" fill="#ff90c4" stroke="#fff0f9" stroke-width="1.3"/>'}
+  out+=blooms.map(bloom).join('');
   out+=wall(8.96,6.655,8.96,13.405,1.95);
   for(let i=0;i<4;i++)out+=poly(beam(8.83,9.18+i,8.83,9.94+i,1.78,.66),['#f080ad','#cf72ab','#ffe2eb','#f567aa'][i],'white',1.7);
   out+=wall(0,13.405,8.96,13.405,.88)+wall(-2.15,13.405,0,13.405,.88);
-  // Map the same still onto each monitor face in the rotating model.
-  for(let i=0;i<7;i++){
-    const x=1.15+i*.98, h=i%2?1.56:1.16, l=i%2?.38:.58, w=i%2?.68:.89;
-    const [u,v]=point([x,13.54,h]),[r,s]=point([x+w,13.54,h]),[,bottom]=point([x,13.54,l]);
-    out+='<g class="map-monitor" transform="matrix(1 '+((s-v)/(r-u))+' 0 1 '+u+' '+v+')"><image href="'+files+WORKS.find(item=>item.id==='screens').mapImage+'" width="'+(r-u)+'" height="'+(bottom-v)+'" preserveAspectRatio="xMidYMid slice"/><rect width="'+(r-u)+'" height="'+(bottom-v)+'" fill="none" stroke="#f6c6dd" stroke-width="1.1"/></g>';
+  // Trace the actual five landscape and two portrait screens as a single wall plane.
+  const frames=[[0,11,45,27],[51,2,19,33],[74,0,42,25],[10,43,19,33],[34,41,33,19],[71,30,36,23],[73,55,41,24]];
+  const [wx,wy]=point([2.24,13.54,3.92]),[rx,ry]=point([6.44,13.54,3.92]);
+  const still=files+WORKS.find(item=>item.id==='screens').mapImage;
+  out+='<g class="screen-bank" transform="matrix('+[(rx-wx)/116,(ry-wy)/116,0,1.01,wx,wy].join(' ')+')">';
+  out+='<rect x="-5" y="-4" width="126" height="94" rx="1.5" fill="#746774" stroke="#dbcdd9" stroke-width="1.2"/>';
+  for(const [x,y,w,h] of frames){
+    out+='<path d="M'+(x+w/2)+' '+(y+h-2)+' Q'+(x+w/2)+' 80 53 86" fill="none" stroke="#211923" stroke-width="1.1"/>';
   }
+  for(const [x,y,w,h] of frames){
+    out+='<g class="map-monitor" transform="translate('+x+' '+y+')"><rect width="'+w+'" height="'+h+'" fill="#100b16" stroke="#f6dcea" stroke-width="1"/><image href="'+still+'" x="1.7" y="1.7" width="'+(w-3.4)+'" height="'+(h-3.4)+'" preserveAspectRatio="xMidYMid slice"/></g>';
+  }
+  out+='<path d="M52 90V82M42 84Q43 78 49 77C43 65 59 65 54 77Q61 79 61 84Z" fill="#f1b9b3" stroke="#241627" stroke-width="1.6"/><path d="M45 79L56 84M58 79L48 84" stroke="#241627" stroke-width="1.6"/></g>';
   out+=wall(-2.15,13.405,-2.15,16.3,.92)+wall(-5.15,15.95,-2.15,15.95,1.15)+wall(-4.48,12.75,-2.15,12.75,1.15);
   let [ex,ey]=point([-6.55,15.5]);
   out+='<text x="'+ex+'" y="'+(ey+67)+'" text-anchor="middle" fill="#ffc2e1" font-family="sans-serif" font-weight="bold" font-size="34">'+t('입구','Entry')+'</text>';
-  const spots=[[4.22,8.1,2.1],[4.1,1.34,2.7],[8.56,10.3,1.74],[4.25,13.54,-1.75],[10.96,4.1,1.32],[-4.95,3.34,1.22]];
+  for(const [n,x] of [[1,4.43],[2,-4.88]]){
+    const [tx,ty]=point([x,0,3.15]);
+    out+='<text class="gallery-name" x="'+tx+'" y="'+(ty-42)+'" text-anchor="middle" fill="#ffe3f0" font-size="35" font-weight="700" font-family="sans-serif">'+roomName(n)+'</text>';
+  }
+  const spots=[[.83,8.5,1.15],[4.1,1.34,2.7],[10.72,10.75,.78],[4.35,13.54,-1.99],[11.04,5.04,1.09],[-4.95,3.34,1.22]];
+  out+=line([[8.94,10.75,.78],spots[2]],'#ffbade',2.5);
   const pins=WORKS.map((w,i)=>{let [x,y]=point(spots[i]);return '<a href="#'+w.id+'" class="art-pin" aria-label="'+w.number+' '+workName(w)+'"><g transform="translate('+x+' '+y+')"><circle r="49" fill="transparent"/><circle class="halo" r="42" fill="#f859a044"/><circle class="pin" r="35" fill="#ff8fc4" stroke="#210f1b" stroke-width="3"/><text y="13" font-family="Helvetica,Arial,sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#1b0c17">'+w.number+'</text></g></a>'}).join('');
-  return '<svg class="room-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 770 614" role="group" aria-label="'+t('전시장 3D 도면','3D exhibition map')+'">'+out+pins+'</svg>';
+  return '<svg class="room-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 -74 770 692" role="group" aria-label="'+t('전시장 3D 도면','3D exhibition map')+'">'+out+pins+'</svg>';
 }
 </script><script>let language = 'ko';
 
@@ -451,7 +491,7 @@ const iconPaths={walk:'<circle cx="14" cy="5" r="2"/><path d="m8 20 3-5-1-4 3-3 
 function icon(k){return '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[k]+'</svg>';}
 const introduction=[["끝나는 게 아쉬우면서도, 다음이 기다려지는 순간이 있습니다.", "Sometimes we wish a moment could last a little longer, even as we look forward to what comes next."], ["《중첩》은 서로 다른 감정이 한 사람 안에 동시에 머무는 순간에서 출발합니다. 무언가를 떠나보낸 뒤에도 마음은 그 자리에 남아 있지만, 그 마음이 사라져야만 새로 시작할 수 있는 건 아닙니다.", "Superposition begins with a moment when different feelings coexist within one person. Even after we let something go, part of us stays with it. A new beginning can arrive while that feeling is still here."], ["한 해의 끝에 남겨두고 싶은 마음과 새로 시작하고 싶은 마음이 겹치듯, 전시장에서는 빛과 소리, 그리고 사람들의 움직임이 서로 포개집니다.", "At the end of a year, the desire to hold on can overlap with the desire to begin again. In the gallery, light, sound and the movements of visitors overlap in much the same way."], ["같은 공간에 들어서도 모두가 같은 장면을 마주하지는 않습니다.", "We enter the same space, yet each of us encounters a different scene."], ["〈The Portal〉 앞을 걸으면 몸의 움직임에 따라 벽에 비친 영상이 달라집니다. 〈The Metal Rose〉에서는 얇은 금속망으로 빚은 꽃잎 조각에 손이 닿으면 영상과 소리가 반응합니다.", "As you walk in front of The Portal, the image on the wall changes with your movements. In The Metal Rose, a petal shaped from fine metal mesh responds to touch with image and sound."], ["한 사람이 금속 꽃잎을 만지는 동안, 다른 사람은 그 손길에 따라 달라지는 빛 속을 걷습니다. 몇 걸음 옆으로 옮기면, 표면에 반사된 빛이 다른 빛깔로 반짝입니다.", "As one person touches a metal petal, another walks through the changing light. A few steps to one side, the reflected light glints in another colour."], ["같은 빛도 몸이 놓인 자리와 시선의 각도에 따라 다른 빛깔과 형상으로 피부에 닿습니다. 같은 순간을 지나온 사람들의 기억에도, 저마다 서 있던 자리에서 본 장면이 남습니다.", "The same light falls on the skin in different colours and shapes depending on where you stand and the angle of your gaze. Each person who passed through that moment remembers the scene from where they stood."]];
 const artistBio=["서울과 멜버른을 오가며 활동하는 박지민은 생화를 만지면 빛과 소리가 반응하는 작품을 통해 인간의 감정을 탐구하는 인터랙티브 오디오비주얼 작가입니다.", "Based between Seoul and Melbourne, Minnie Park is an interactive audiovisual artist who explores human emotions through works in which living flowers respond to touch with light and sound."];
-function visit(){return '<article class="shell detail"><a class="backlink" href="#home">'+icon('back')+t('전시 홈','Exhibition home')+'</a><div class="work-split"><div class="work-text"><h1 class="display-title">'+t('전시 정보','Exhibition info')+'</h1><dl class="info-list">'+[[t('작가','Artist'),t('박지민 Minnie Park','Minnie Park')],[t('기간','Dates'),'2026.12.11 — 2027.01.24'],[t('장소','Venue'),t('파네시마 B1 · 갤러리 1, 2','Panesima B1 · Galleries 1 & 2')],[t('주소','Address'),t('경기 용인시 기흥구 탑실로35번길 59','59 Tapsil-ro 35beon-gil, Giheung-gu, Yongin')+'<br><a class="textlink" href="https://map.naver.com/p/search/%ED%8C%8C%EB%84%A4%EC%8B%9C%EB%A7%88%20%EC%9A%A9%EC%9D%B8" target="_blank" rel="noopener">'+t('네이버 지도에서 보기','View on map')+'</a>']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><a class="btn pink" href="#home">'+icon('layers')+t('전시장 도면','Gallery map')+'</a> <a class="btn outline" href="./qr/Homepage-QR.png" download="Panesima-Homepage-QR.png">'+t('홈페이지 QR 저장','Save guide QR')+'</a></div><figure class="poster"><img src="'+files+'poster.webp" alt="'+t('중첩 공식 전시 포스터','Official Superposition exhibition poster')+'"></figure></div><section class="exhibition-copy"><h2>'+t('《중첩: SUPERPOSITION》','Superposition')+'</h2>'+introduction.map(p=>'<p>'+pair(p)+'</p>').join('')+'<h2>'+t('박지민 Minnie Park','Minnie Park')+'</h2><p>'+pair(artistBio)+'</p></section></article>';}
+function visit(){return '<article class="shell detail"><a class="backlink" href="#home">'+icon('back')+t('전시 홈','Exhibition home')+'</a><div class="work-split"><div class="work-text"><h1 class="display-title">'+t('전시 정보','Exhibition info')+'</h1><dl class="info-list">'+[[t('작가','Artist'),t('박지민 Minnie Park','Minnie Park')],[t('기간','Dates'),'2026.12.11 — 2027.01.24'],[t('장소','Venue'),t('파네시마 B1 · 갤러리 1, 2','Panesima B1 · Galleries 1 & 2')],[t('주소','Address'),t('경기 용인시 기흥구 탑실로35번길 59','59 Tapsil-ro 35beon-gil, Giheung-gu, Yongin')+'<br><a class="textlink" href="https://map.naver.com/p/search/%ED%8C%8C%EB%84%A4%EC%8B%9C%EB%A7%88%20%EC%9A%A9%EC%9D%B8" target="_blank" rel="noopener">'+t('네이버 지도에서 보기','View on map')+'</a>']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><section class="visit-contact"><h2>'+t('작가와의 만남','Meeting the artist')+'</h2><p>'+t('작가는 전시장에 상주하지 않습니다. 작가와 만나고 싶으시면 방문 전에 이메일로 희망 날짜와 시간을 알려 주세요.','The artist is not always at the gallery. If you’d like to meet Minnie Park, please email her before your visit with your preferred date and time.')+'</p><a class="textlink" href="mailto:minniepark.studio@gmail.com">minniepark.studio@gmail.com</a></section><a class="btn pink" href="#home">'+icon('layers')+t('전시장 도면','Gallery map')+'</a> <a class="btn outline" href="./qr/Homepage-QR.png" download="Panesima-Homepage-QR.png">'+t('홈페이지 QR 저장','Save guide QR')+'</a></div><figure class="poster"><img src="'+files+'poster.webp" alt="'+t('중첩 공식 전시 포스터','Official Superposition exhibition poster')+'"></figure></div><section class="exhibition-copy"><h2>'+t('《중첩: SUPERPOSITION》','Superposition')+'</h2>'+introduction.map(p=>'<p>'+pair(p)+'</p>').join('')+'<h2>'+t('박지민 Minnie Park','Minnie Park')+'</h2><p>'+pair(artistBio)+'</p></section></article>';}
 
 const workName = w => t(w.ko,w.title);
 const roomName = n => t('갤러리 ','Gallery ')+n;
@@ -537,6 +577,10 @@ function bindSlides(container,change) {
 const photoIndexes={};
 function detailPhotos(w){
   const wrap=el('work-photos');
+  if(w.panels){
+    wrap.innerHTML='<figure class="work-figure"><div class="paired-screens">'+w.panels.map(panel=>'<div class="video-monitor"><img src="'+files+panel.image+'" alt="'+pair(panel.alt)+'"></div>').join('')+'</div><figcaption>'+pair(w.caption)+'</figcaption></figure>';
+    return;
+  }
   const photos=w.id==='witnessed'?[1,2,3,4].map(n=>({image:'witnessed-0'+n+'.webp',alt:workName(w)+' 0'+n,caption:workName(w)+' 0'+n})):
     [{image:w.image,alt:pair(w.alt),caption:pair(w.caption)}];
   const i=photoIndexes[w.id]||0,photo=photos[i];
@@ -545,7 +589,7 @@ function detailPhotos(w){
 }
 function workDetail(w){
 
-  return '<article class="shell guide-page">'+breadcrumb()+'<div class="art-layout"><header class="art-heading"><p class="overline"><a class="room-link" href="#home">'+roomName(w.room)+'</a> · '+t('작품 ','Work ')+w.number+'</p><h1>'+workName(w)+'</h1>'+(language==='ko'?'<p class="english-title" lang="en">'+w.title+'</p>':'')+'</header><div class="art-photo" id="work-photos"></div><div class="art-body"><section><h2>'+t(['witnessed','screening'].includes(w.id)?'감상 방법':'참여 방법',['witnessed','screening'].includes(w.id)?'How to look':'How to take part')+'</h2><ol class="steps">'+w.steps.map(s=>'<li>'+pair(s)+'</li>').join('')+'</ol>'+'</section><section><h2>'+t('작품에 대하여','About the work')+'</h2><p class="lead">'+pair(w.description)+'</p><p class="subtitle">'+pair(w.medium)+'</p></section></div></div><a class="guide-rule-link" href="#home">'+t('전시장 도면으로','Back to gallery map')+'</a></article>';
+  return '<article class="shell guide-page">'+breadcrumb()+'<div class="art-layout"><header class="art-heading"><p class="overline"><a class="room-link" href="#home">'+roomName(w.room)+'</a> · '+t('작품 ','Work ')+w.number+'</p><h1>'+workName(w)+'</h1>'+(language==='ko'?'<p class="english-title" lang="en">'+w.title+'</p>':'')+'</header><div class="art-photo" id="work-photos"></div><div class="art-body"><section><h2>'+t(['witnessed','screening'].includes(w.id)?'감상 방법':'참여 방법',['witnessed','screening'].includes(w.id)?'How to look':'How to take part')+'</h2><ol class="steps">'+w.steps.map(s=>'<li>'+pair(s)+'</li>').join('')+'</ol>'+(w.id==='screens'?'<figure class="work-figure bts-example"><img src="'+files+'rose-making.webp" alt="'+t('장갑을 낀 손으로 금속망 꽃잎을 만드는 모습','Gloved hands shaping metal mesh petals')+'" width="900" height="506" loading="lazy"><figcaption>'+t('비하인드 영상 예시 · 금속 장미 제작 과정','Behind the scenes · Making the metal roses')+'</figcaption></figure>':'')+'</section><section><h2>'+t('작품에 대하여','About the work')+'</h2><p class="lead">'+pair(w.description)+'</p><p class="subtitle">'+pair(w.medium)+'</p></section></div></div><a class="guide-rule-link" href="#home">'+t('전시장 도면으로','Back to gallery map')+'</a></article>';
 }
 const routeName=hash=>{
   const id=hash.slice(1);
