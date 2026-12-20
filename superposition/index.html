@@ -348,9 +348,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .entry-return{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:#ffacd2;font:600 1.125rem/1.45 var(--sans);letter-spacing:normal}
 .entry-return .icon{width:1rem;height:1rem}
 .entry-return:hover,.entry-return:focus-visible{text-decoration:underline}
-.monitor-wall{position:relative;aspect-ratio:624/360;width:100%;background:#151315;overflow:hidden}
-.monitor-frame{position:absolute;overflow:hidden;outline:1px solid #f8beda;box-shadow:0 2px 7px #000a;background:#000}
-.monitor-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.detail-photo img[src$="seven-screens-installation.webp"]{aspect-ratio:3/4;max-height:min(44rem,76vh);width:auto;max-width:100%;margin-inline:auto}
 </style></head><body><a id="skip" href="#main" class="skip">본문으로</a><header id="header"></header><main id="main" tabindex="-1"></main><footer id="foot"></footer><script>const WORKS = [
   {id:'metal-rose',number:'01',room:1,title:'The Metal Rose',ko:'메탈 로즈',image:'rose-making.webp',alt:['장갑을 낀 손으로 금속망 꽃잎을 조립하는 모습','Gloved hands assembling the metal mesh petals'],
    medium:['금속망 · 터치 · 영상 · 사운드','Metal mesh · touch · moving image · sound'], action:['10개의 금속 장미를 터치해보세요.','Touch the 10 metal roses.'],
@@ -367,12 +365,13 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
    description:['흐르는 영상에서 골라낸 한순간을 종이에 옮긴 이미지 연작입니다. 멀리서 하나로 보이던 색면을 가까이서 보면, 장미의 윤곽과 화면의 입자가 서로 다른 층으로 드러납니다.','Each print in this series brings a moment from a moving image onto paper. What reads as a field of colour from across the room separates into the contour of a rose and the grain of the screen.'],
    steps:[["작품에 가까이 다가가 색과 결을 살펴보세요.", "Come close to the prints and look at their colours and textures."], ["눈에 먼저 들어온 색이나 형태를 따라가 보세요.", "Follow the colour or shape that catches your eye."]],
    caption:['〈목격〉 연작, 프린트 이미지','From the Witnessed print series']},
-  {id:'screens',number:'04',room:1,title:'Seven Screens',ko:'메타스크린',image:'../../media/showreel/metarose2-4385575c.webp',
-   alt:['분홍빛 금속 장미가 가로와 세로 화면 일곱 개에 표시된 배치 예시','Pink metallic roses shown across seven landscape and portrait screens'],
-   action:['물러서서 함께 보세요.','Step back to see all seven screens together.'],
-   steps:[['한 걸음 뒤로 물러서서 일곱 화면을 함께 보세요.','Take a step back to see all seven screens together.']],
-   description:['한 벽에 놓인 일곱 화면이 서로 다른 크기와 방향으로 하나의 장면을 이룹니다. 케이블이 감긴 마네킹과 화면 속 제작 과정을 함께 살펴보세요.','Seven screens of different sizes and orientations form a single scene on one wall. Take in the cable-wrapped mannequin alongside footage of the work being made.'],
-   medium:['일곱 화면 · 마네킹 · 케이블 · 영상','Seven screens · mannequin · cables · video'],caption:['일곱 화면 배치 예시','Seven screens · schematic view']},
+  {id:'screens',number:'04',room:1,title:'Seven Screens',ko:'메타스크린',image:'seven-screens-installation.webp',mapImage:'../../media/showreel/metarose2-4385575c.webp',
+   alt:['벽에 가로와 세로로 걸린 일곱 화면과 그 아래 검은 케이블이 감긴 마네킹','Seven screens mounted horizontally and vertically on a wall above a mannequin wrapped in black cables'],
+   action:['버튼을 눌러 영상을 바꿔 보세요.','Press a button to switch videos.'],
+   steps:[['작품 앞에 있는 네 개의 버튼 중 하나를 눌러 보세요. 버튼마다 다른 영상이 재생됩니다.','Press one of the four buttons at the installation. Each button plays a different video.'],
+          ['한 걸음 뒤로 물러서서 일곱 화면을 함께 바라보세요.','Take a step back to see all seven screens together.']],
+   description:['크기와 방향이 다른 일곱 화면이 한 벽에서 하나의 장면을 이룹니다. 네 편의 영상 중 두 편은 〈The Meta Rose〉 작품 영상입니다. 나머지 두 편에는 마네킹과 금속 장미의 제작 과정이 각각 담겨 있습니다.','Seven screens of different sizes and orientations form a single scene on one wall. Two of the four videos are from The Meta Rose. The two behind-the-scenes videos follow the making of the mannequin and the metal roses, respectively.'],
+   medium:['일곱 화면 · 마네킹 · 케이블 · 버튼 4개 · 영상 4편','Seven screens · mannequin · cables · four buttons · four videos'],caption:['〈메타스크린〉 설치 전경','Seven Screens · Installation view']},
   {id:'screening',number:'05',room:1,title:'Two Perspectives',ko:'두 개의 시선',image:'two.svg',
    alt:['나란히 그린 두 대의 대형 화면 도식','Illustration of two large screens'],
    action:['두 화면을 찬찬히 바라보세요.','Take your time looking at both screens.'],
@@ -433,7 +432,7 @@ function galleryModel(){
   for(let i=0;i<7;i++){
     const x=1.15+i*.98, h=i%2?1.56:1.16, l=i%2?.38:.58, w=i%2?.68:.89;
     const [u,v]=point([x,13.54,h]),[r,s]=point([x+w,13.54,h]),[,bottom]=point([x,13.54,l]);
-    out+='<g class="map-monitor" transform="matrix(1 '+((s-v)/(r-u))+' 0 1 '+u+' '+v+')"><image href="'+files+WORKS.find(item=>item.id==='screens').image+'" width="'+(r-u)+'" height="'+(bottom-v)+'" preserveAspectRatio="xMidYMid slice"/><rect width="'+(r-u)+'" height="'+(bottom-v)+'" fill="none" stroke="#f6c6dd" stroke-width="1.1"/></g>';
+    out+='<g class="map-monitor" transform="matrix(1 '+((s-v)/(r-u))+' 0 1 '+u+' '+v+')"><image href="'+files+WORKS.find(item=>item.id==='screens').mapImage+'" width="'+(r-u)+'" height="'+(bottom-v)+'" preserveAspectRatio="xMidYMid slice"/><rect width="'+(r-u)+'" height="'+(bottom-v)+'" fill="none" stroke="#f6c6dd" stroke-width="1.1"/></g>';
   }
   out+=wall(-2.15,13.405,-2.15,16.3,.92)+wall(-5.15,15.95,-2.15,15.95,1.15)+wall(-4.48,12.75,-2.15,12.75,1.15);
   let [ex,ey]=point([-6.55,15.5]);
@@ -536,13 +535,8 @@ function bindSlides(container,change) {
   panel.onclick=e=>{if(swiped)e.preventDefault();};
 }
 const photoIndexes={};
-function screenWall(w) {
-  const frames=[[74,75,170,88],[264,60,143,78],[425,76,206,123],[120,192,103,174],[245,167,141,203],[409,221,93,148],[527,229,115,70]];
-  return '<figure class="work-figure"><div class="monitor-wall" role="img" aria-label="'+pair(w.alt)+'">'+frames.map(([x,y,width,height])=>'<div class="monitor-frame" style="left:'+((x-48)/624*100)+'%;top:'+((y-36)/360*100)+'%;width:'+(width/624*100)+'%;height:'+(height/360*100)+'%"><img src="'+files+w.image+'" alt=""></div>').join('')+'</div><figcaption>'+pair(w.caption)+'</figcaption></figure>';
-}
 function detailPhotos(w){
   const wrap=el('work-photos');
-  if(w.id==='screens'){wrap.innerHTML=screenWall(w);return}
   const photos=w.id==='witnessed'?[1,2,3,4].map(n=>({image:'witnessed-0'+n+'.webp',alt:workName(w)+' 0'+n,caption:workName(w)+' 0'+n})):
     [{image:w.image,alt:pair(w.alt),caption:pair(w.caption)}];
   const i=photoIndexes[w.id]||0,photo=photos[i];
@@ -551,7 +545,7 @@ function detailPhotos(w){
 }
 function workDetail(w){
 
-  return '<article class="shell guide-page">'+breadcrumb()+'<div class="art-layout"><header class="art-heading"><p class="overline"><a class="room-link" href="#home">'+roomName(w.room)+'</a> · '+t('작품 ','Work ')+w.number+'</p><h1>'+workName(w)+'</h1>'+(language==='ko'?'<p class="english-title" lang="en">'+w.title+'</p>':'')+'</header><div class="art-photo" id="work-photos"></div><div class="art-body"><section><h2>'+t(['witnessed','screens','screening'].includes(w.id)?'감상 방법':'참여 방법',['witnessed','screens','screening'].includes(w.id)?'How to look':'How to take part')+'</h2><ol class="steps">'+w.steps.map(s=>'<li>'+pair(s)+'</li>').join('')+'</ol>'+'</section><section><h2>'+t('작품에 대하여','About the work')+'</h2><p class="lead">'+pair(w.description)+'</p><p class="subtitle">'+pair(w.medium)+'</p></section></div></div><a class="guide-rule-link" href="#home">'+t('전시장 도면으로','Back to gallery map')+'</a></article>';
+  return '<article class="shell guide-page">'+breadcrumb()+'<div class="art-layout"><header class="art-heading"><p class="overline"><a class="room-link" href="#home">'+roomName(w.room)+'</a> · '+t('작품 ','Work ')+w.number+'</p><h1>'+workName(w)+'</h1>'+(language==='ko'?'<p class="english-title" lang="en">'+w.title+'</p>':'')+'</header><div class="art-photo" id="work-photos"></div><div class="art-body"><section><h2>'+t(['witnessed','screening'].includes(w.id)?'감상 방법':'참여 방법',['witnessed','screening'].includes(w.id)?'How to look':'How to take part')+'</h2><ol class="steps">'+w.steps.map(s=>'<li>'+pair(s)+'</li>').join('')+'</ol>'+'</section><section><h2>'+t('작품에 대하여','About the work')+'</h2><p class="lead">'+pair(w.description)+'</p><p class="subtitle">'+pair(w.medium)+'</p></section></div></div><a class="guide-rule-link" href="#home">'+t('전시장 도면으로','Back to gallery map')+'</a></article>';
 }
 const routeName=hash=>{
   const id=hash.slice(1);
