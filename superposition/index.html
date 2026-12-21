@@ -346,6 +346,22 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .entry-return{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:#ffacd2;font:600 1.125rem/1.45 var(--sans);letter-spacing:normal}
 .entry-return .icon{width:1rem;height:1rem}
 .entry-return:hover,.entry-return:focus-visible{text-decoration:underline}
+.entrance-pin{cursor:pointer}
+.entrance-pin:is(:focus-visible,:hover,:active) .entrance-ring{stroke:#fff;stroke-width:4;fill:#462536}
+.entrance-pin text{font:700 34px var(--sans)}
+.arrival-cover .exhibition-copy{margin:2rem auto 0}
+.arrival-cover .exhibition-copy h2{margin:0 0 1.35rem;padding:0;border:0;text-align:center}
+.arrival-cover .exhibition-copy p{margin-block:1.15rem}
+.arrival-cover .exhibition-copy .guide-rule-link{margin:2rem 0 0;scroll-margin-bottom:110px}
+.visit-poster{margin:1.4rem auto 0}
+.visit-poster img{width:100%;height:auto;max-height:none}
+.visit-jump{background:none;border:0;cursor:pointer;font:inherit;margin-inline:auto;display:flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;color:#ffb9df;font-weight:600;font-size:1.125rem;text-decoration:underline;text-underline-offset:.23em}
+.visit-about .exhibition-copy{margin-top:1.5rem}
+.visit-about .exhibition-copy h2:first-child{margin:0 0 1.2rem;padding:0;border:0}
+.visit-info{scroll-margin-top:1.25rem;margin-top:2rem}
+.visit-info h2{font-size:1.5rem;font-weight:700}
+.visit-info .info-list{margin-top:1.15rem}
+.visit-info .btn+.btn{margin-top:.75rem}
 .visit-contact{border-block:1px solid var(--rule);padding:1.35rem 0;margin:0 0 1.65rem;word-break:keep-all;overflow-wrap:anywhere}
 .visit-contact h2{font-size:1.45rem;line-height:1.35;font-weight:700}
 .visit-contact p{font-size:1.1875rem;line-height:1.65;font-weight:500;margin:.6rem 0 .4rem}
@@ -466,8 +482,12 @@ function galleryModel(){
     out+='<g class="map-monitor" transform="matrix(1 '+((s-v)/(r-u))+' 0 1 '+u+' '+v+')"><rect width="'+(r-u)+'" height="'+(bottom-v)+'" fill="'+tint+'"/><image href="'+still+'" width="'+(r-u)+'" height="'+(bottom-v)+'" preserveAspectRatio="xMidYMid slice" opacity="0.34"/><rect width="'+(r-u)+'" height="'+(bottom-v)+'" fill="none" stroke="white" stroke-width="1.35"/></g>';
   }
   out+=wall(-2.15,13.405,-2.15,16.3,.92)+wall(-5.15,15.95,-2.15,15.95,1.15)+wall(-4.48,12.75,-2.15,12.75,1.15);
-  let [ex,ey]=point([-6.55,15.5]);
-  out+='<text x="'+ex+'" y="'+(ey+67)+'" text-anchor="middle" fill="#ffc2e1" font-family="sans-serif" font-weight="bold" font-size="34">'+t('입구','Entry')+'</text>';
+  const [ex,ey]=point([-6.55,15.5]);
+  const entryX=Math.max(94,ex),entryY=ey+69;
+  out+='<a href="#visit" class="entrance-pin" aria-label="'+t('입구 · 전시 포스터와 관람 안내','Entry · Exhibition poster and visitor information')+'"><g transform="translate('+entryX+' '+entryY+')">'+
+    '<rect x="-91" y="-50" width="182" height="100" fill="transparent"/><rect class="entrance-ring" x="-78" y="-27" width="156" height="54" rx="27" fill="#24151f" stroke="#ffaacd" stroke-width="2.5"/>'+
+    '<text x="-18" y="12" text-anchor="middle" fill="#ffc2e1" font-family="sans-serif" font-weight="700" font-size="34">'+t('입구','Entry')+'</text>'+
+    '<path d="M37 0H58M48 -10L58 0 48 10" fill="none" stroke="#ffc2e1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></a>';
   for(const [n,x] of [[1,4.43],[2,-4.88]]){
     const [tx,ty]=point([x,0,3.15]);
     out+='<text class="gallery-name" x="'+tx+'" y="'+(ty-42)+'" text-anchor="middle" fill="#ffe3f0" font-size="35" font-weight="700" font-family="sans-serif">'+roomName(n)+'</text>';
@@ -476,7 +496,7 @@ function galleryModel(){
   out+=line([[8.94,10.75,.78],spots[2]],'#ffbade',2.5);
   out+=line([[screenCentre,screenFace,0],spots[3]],'#ffbade',2.5);
   const pins=WORKS.map((w,i)=>{let [x,y]=point(spots[i]);return '<a href="#'+w.id+'" class="art-pin" aria-label="'+w.number+' '+workName(w)+'"><g transform="translate('+x+' '+y+')"><circle r="49" fill="transparent"/><circle class="halo" r="42" fill="#f859a044"/><circle class="pin" r="35" fill="#ff8fc4" stroke="#210f1b" stroke-width="3"/><text y="13" font-family="Helvetica,Arial,sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#1b0c17">'+w.number+'</text></g></a>'}).join('');
-  return '<svg class="room-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 -74 770 692" role="group" aria-label="'+t('전시장 3D 도면','3D exhibition map')+'">'+out+pins+'</svg>';
+  return '<svg class="room-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 -74 770 716" role="group" aria-label="'+t('전시장 3D 도면','3D exhibition map')+'">'+out+pins+'</svg>';
 }
 </script><script>let language = 'ko';
 
@@ -488,7 +508,17 @@ const iconPaths={walk:'<circle cx="14" cy="5" r="2"/><path d="m8 20 3-5-1-4 3-3 
 function icon(k){return '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[k]+'</svg>';}
 const introduction=[["끝나는 게 아쉬우면서도, 다음이 기다려지는 순간이 있습니다.", "Sometimes we wish a moment could last a little longer, even as we look forward to what comes next."], ["《중첩》은 서로 다른 감정이 한 사람 안에 동시에 머무는 순간에서 출발합니다. 무언가를 떠나보낸 뒤에도 마음은 그 자리에 남아 있지만, 그 마음이 사라져야만 새로 시작할 수 있는 건 아닙니다.", "Superposition begins with a moment when different feelings coexist within one person. Even after we let something go, part of us stays with it. A new beginning can arrive while that feeling is still here."], ["한 해의 끝에 남겨두고 싶은 마음과 새로 시작하고 싶은 마음이 겹치듯, 전시장에서는 빛과 소리, 그리고 사람들의 움직임이 서로 포개집니다.", "At the end of a year, the desire to hold on can overlap with the desire to begin again. In the gallery, light, sound and the movements of visitors overlap in much the same way."], ["같은 공간에 들어서도 모두가 같은 장면을 마주하지는 않습니다.", "We enter the same space, yet each of us encounters a different scene."], ["〈The Portal〉 앞을 걸으면 몸의 움직임에 따라 벽에 비친 영상이 달라집니다. 〈The Metal Rose〉에서는 얇은 금속망으로 빚은 꽃잎 조각에 손이 닿으면 영상과 소리가 반응합니다.", "As you walk in front of The Portal, the image on the wall changes with your movements. In The Metal Rose, a petal shaped from fine metal mesh responds to touch with image and sound."], ["한 사람이 금속 꽃잎을 만지는 동안, 다른 사람은 그 손길에 따라 달라지는 빛 속을 걷습니다. 몇 걸음 옆으로 옮기면, 표면에 반사된 빛이 다른 빛깔로 반짝입니다.", "As one person touches a metal petal, another walks through the changing light. A few steps to one side, the reflected light glints in another colour."], ["같은 빛도 몸이 놓인 자리와 시선의 각도에 따라 다른 빛깔과 형상으로 피부에 닿습니다. 같은 순간을 지나온 사람들의 기억에도, 저마다 서 있던 자리에서 본 장면이 남습니다.", "The same light falls on the skin in different colours and shapes depending on where you stand and the angle of your gaze. Each person who passed through that moment remembers the scene from where they stood."]];
 const artistBio=["서울과 멜버른을 오가며 활동하는 박지민은 생화를 만지면 빛과 소리가 반응하는 작품을 통해 인간의 감정을 탐구하는 인터랙티브 오디오비주얼 작가입니다.", "Based between Seoul and Melbourne, Minnie Park is an interactive audiovisual artist who explores human emotions through works in which living flowers respond to touch with light and sound."];
-function visit(){return '<article class="shell detail"><a class="backlink" href="#home">'+icon('back')+t('전시 홈','Exhibition home')+'</a><div class="work-split"><div class="work-text"><h1 class="display-title">'+t('전시 정보','Exhibition info')+'</h1><dl class="info-list">'+[[t('작가','Artist'),t('박지민 Minnie Park','Minnie Park')],[t('기간','Dates'),'2026.12.11 — 2027.01.24'],[t('장소','Venue'),t('파네시마 B1 · 갤러리 1, 2','Panesima B1 · Galleries 1 & 2')],[t('주소','Address'),t('경기 용인시 기흥구 탑실로35번길 59','59 Tapsil-ro 35beon-gil, Giheung-gu, Yongin')+'<br><a class="textlink" href="https://map.naver.com/p/search/%ED%8C%8C%EB%84%A4%EC%8B%9C%EB%A7%88%20%EC%9A%A9%EC%9D%B8" target="_blank" rel="noopener">'+t('네이버 지도에서 보기','View on map')+'</a>']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><section class="visit-contact"><h2>'+t('작가와의 만남','Meeting the artist')+'</h2><p>'+t('작가는 전시장에 상주하지 않습니다. 작가와 만나고 싶으시면 방문 전에 이메일로 희망 날짜와 시간을 알려 주세요.','The artist is not always at the gallery. If you’d like to meet Minnie Park, please email her before your visit with your preferred date and time.')+'</p><a class="textlink" href="mailto:minniepark.studio@gmail.com">minniepark.studio@gmail.com</a></section><a class="btn pink" href="#home">'+icon('layers')+t('전시장 도면','Gallery map')+'</a> <a class="btn outline" href="./qr/Homepage-QR.png" download="Panesima-Homepage-QR.png">'+t('홈페이지 QR 저장','Save guide QR')+'</a></div><figure class="poster"><img src="'+files+'poster.webp" alt="'+t('중첩 공식 전시 포스터','Official Superposition exhibition poster')+'"></figure></div><section class="exhibition-copy"><h2>'+t('《중첩: SUPERPOSITION》','Superposition')+'</h2>'+introduction.map(p=>'<p>'+pair(p)+'</p>').join('')+'<h2>'+t('박지민 Minnie Park','Minnie Park')+'</h2><p>'+pair(artistBio)+'</p></section></article>';}
+function exhibitionText(){
+  return introduction.map(p=>'<p>'+pair(p)+'</p>').join('');
+}
+function visit(){
+  return '<article class="shell detail visit-about">'+breadcrumb()+
+    '<h1 class="display-title">'+t('전시 소개','About the exhibition')+'</h1>'+
+    '<button type="button" class="visit-jump" aria-controls="visitor-info">'+t('관람 정보 바로가기','Visitor information')+' <span aria-hidden="true">↓</span></button>'+
+    '<figure class="poster visit-poster"><img width="990" height="1400" src="'+files+'poster.webp" alt="'+t('중첩 공식 전시 포스터','Official Superposition exhibition poster')+'"></figure>'+
+    '<section class="exhibition-copy"><h2>'+t('《중첩: SUPERPOSITION》','Superposition')+'</h2>'+exhibitionText()+'<h2>'+t('박지민 Minnie Park','Minnie Park')+'</h2><p>'+pair(artistBio)+'</p></section>'+
+    '<section class="work-text visit-info" id="visitor-info" tabindex="-1"><h2>'+t('관람 정보','Visitor information')+'</h2><dl class="info-list">'+[[t('작가','Artist'),t('박지민 Minnie Park','Minnie Park')],[t('기간','Dates'),'2026.12.11 — 2027.01.24'],[t('장소','Venue'),t('파네시마 B1 · 갤러리 1, 2','Panesima B1 · Galleries 1 & 2')],[t('주소','Address'),t('경기 용인시 기흥구 탑실로35번길 59','59 Tapsil-ro 35beon-gil, Giheung-gu, Yongin')+'<br><a class="textlink" href="https://map.naver.com/p/search/%ED%8C%8C%EB%84%A4%EC%8B%9C%EB%A7%88%20%EC%9A%A9%EC%9D%B8" target="_blank" rel="noopener">'+t('네이버 지도에서 보기','View on map')+'</a>']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><section class="visit-contact"><h2>'+t('작가와의 만남','Meeting the artist')+'</h2><p>'+t('작가는 전시장에 상주하지 않습니다. 작가와 만나고 싶으시면 방문 전에 이메일로 희망 날짜와 시간을 알려 주세요.','The artist is not always at the gallery. If you’d like to meet Minnie Park, please email her before your visit with your preferred date and time.')+'</p><a class="textlink" href="mailto:minniepark.studio@gmail.com">minniepark.studio@gmail.com</a></section><a class="btn pink" href="#home">'+icon('layers')+t('전시장 도면','Gallery map')+'</a> <a class="btn outline" href="./qr/Homepage-QR.png" download="Panesima-Homepage-QR.png">'+t('홈페이지 QR 저장','Save guide QR')+'</a></section></article>';
+}
 
 const workName = w => t(w.ko,w.title);
 const roomName = n => t('갤러리 ','Gallery ')+n;
@@ -534,13 +564,18 @@ function exhibitionEntry() {
     <p class="arrival-byline">박지민 Minnie Park</p>
     <figure class="arrival-asset"><img src="./media/witnessed-01.webp" width="918" height="1300" fetchpriority="high" alt="${t('〈목격 01〉. 검은 바탕 위로 휘어지는 분홍색과 흰색의 선들','Witnessed 01. Fine pink and white lines bend across a black field.')}"></figure>
     <div class="arrival-summary"><p>${t('파네시마 · 지하 1층 갤러리 1, 2','Panesima · B1, Galleries 1 & 2')}</p><p><time datetime="2026-12-11">2026.12.11</time> — <time datetime="2027-01-24">2027.01.24</time></p></div>
+    <section class="exhibition-copy" aria-labelledby="entry-about">
+      <h2 id="entry-about">${t('전시 소개','About the exhibition')}</h2>
+      ${exhibitionText()}
+      <a class="guide-rule-link" href="#visit">${t('전시 포스터와 관람 정보','Poster and visitor information')}</a>
+    </section>
     <div class="arrival-dock"><a class="primary-action" href="#home">${t('전시 입장','Enter exhibition')} <span aria-hidden="true">→</span></a></div>
   </article>`;
 }
 
 function home(){
   const rooms=[1,2].map(n=>'<section class="room-index"><h2>'+roomName(n)+'</h2>'+WORKS.filter(w=>w.room===n).map(w=>'<a href="#'+w.id+'"><span class="room-num">'+w.number+'</span><span>'+workName(w)+'</span><span class="room-prompt">'+pair(w.action)+'</span></a>').join('')+'</section>').join('');
-  return '<article class="shell atlas"><div class="atlas-header"><div class="floor-code"><a class="entry-return" href="#entry">'+icon('back')+t('입장 화면','Entrance')+'</a><span>B1</span></div><h1>'+t('전시장 도면','Gallery map')+'</h1><p>'+t('분홍색 번호를 누르면 작품 안내가 열려요.','Tap a pink number to open a work.')+'</p></div>'+
+  return '<article class="shell atlas"><div class="atlas-header"><div class="floor-code"><a class="entry-return" href="#entry">'+icon('back')+t('입장 화면','Entrance')+'</a><span>B1</span></div><h1>'+t('전시장 도면','Gallery map')+'</h1><p>'+t('번호를 누르면 작품 안내가, ‘입구’를 누르면 전시 소개와 포스터가 열려요.','Tap a number for artwork details or Entry for the exhibition text and poster.')+'</p></div>'+
     '<div class="atlas-stage"><div class="rotor">'+galleryModel()+'</div><div class="rotate-group"><span>'+t('좌우로 밀어 회전','Swipe to rotate')+'</span><button type="button" data-angle="-1" aria-label="'+t('왼쪽으로 회전','Rotate left')+'">↶</button><button type="button" data-angle="0">'+t('원위치','Reset')+'</button><button type="button" data-angle="1" aria-label="'+t('오른쪽으로 회전','Rotate right')+'">↷</button></div></div>'+
     '<div class="room-list">'+rooms+'</div><a class="guide-rule-link" href="#visit">'+t('전시 소개와 관람 정보','About the exhibition and visiting')+'</a></article>';
 }
@@ -617,7 +652,14 @@ function render(move=true){
   const main=el('main');
   if(route==='entry')main.innerHTML=exhibitionEntry();
   else if(w){main.innerHTML=workDetail(w);detailPhotos(w);}
-  else if(route==='visit')main.innerHTML=visit();
+  else if(route==='visit'){
+    main.innerHTML=visit();
+    main.querySelector('.visit-jump').onclick=()=>{
+      const target=el('visitor-info');
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start'});
+    };
+  }
   else {main.innerHTML=home();bindMap()}
   if(move){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true});}
 }
