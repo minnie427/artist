@@ -236,8 +236,11 @@ body{font-family:var(--sans);padding:0;background:var(--paper)}
 .global-actions{display:flex;align-items:center;gap:16px}
 .guide-lang,.rose-menu-button{min-height:44px;background:none;border:0;color:#fff;padding:0;cursor:pointer}
 .guide-lang{font:500 .88rem/1.3 var(--mono);letter-spacing:.07em}
-.rose-menu-button{position:relative;display:grid;place-items:center;width:44px}
-.rose-mark{display:block;width:40px;height:28px;pointer-events:none}
+.rose-menu-button{--rose-pink:hsl(326 100% 72%);display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:3px 13px 3px 6px;border:1px solid var(--rose-pink);border-radius:999px;background:#1f141b;color:#ffd1eb;font:700 1rem/1.2 var(--sans);white-space:nowrap}
+.rose-mark{display:block;width:36px;height:36px;background:var(--rose-pink);-webkit-mask:url("./media/portfolio-rose.webp") center/contain no-repeat;mask:url("./media/portfolio-rose.webp") center/contain no-repeat}
+.rose-menu-button:hover,.rose-menu-button:focus-visible{background:#482039;color:#fff}
+.rose-menu-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.rose-menu-button:active{background:#652444;border-color:#ffd1eb}
 .rose-menu{position:fixed;inset:0;margin:0 auto;border:0;width:min(100%,var(--guide-width));max-width:none;height:100%;max-height:100%;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 25px 28px;background:#111;color:#fff}
 .rose-menu::backdrop{background:#000a;backdrop-filter:blur(12px)}
 body:has(.rose-menu[open]){overflow:hidden}
@@ -340,7 +343,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .art-body .steps li:before{font-size:1.125rem;line-height:1.9;font-weight:700}
 .art-body .subtitle,.work-figure figcaption,.footer-inner{font-size:1.0625rem;font-weight:600;color:#e6dbe1}
 .arrival-byline,.arrival-summary,.cover-meta,.exhibition-copy p,.info-list{font-weight:500}
+@media(max-width:390px){.guide-bar .global-actions{gap:10px}.wordmark{letter-spacing:.12em}}
 @media(max-width:370px){.guide-bar .global-actions{gap:6px}.guide-lang{letter-spacing:0}.wordmark{letter-spacing:.1em}}
+@media(max-width:345px){.wordmark{font-size:.75rem;letter-spacing:.06em}.rose-mark{width:30px;height:30px}.rose-menu-button{padding-inline:5px 10px}}
 .atlas{padding-top:.5rem}
 .atlas-header .floor-code{display:flex;align-items:center;justify-content:space-between}
 .entry-return{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:#ffacd2;font:600 1.125rem/1.45 var(--sans);letter-spacing:normal}
@@ -529,20 +534,8 @@ function header(route) {
   el('header').innerHTML=`<div class="guide-bar">
     <a class="wordmark" href="#home" aria-label="${t('전시장 도면','Gallery map')}"><span>SUPERPOSITION</span><span>2026</span></a>
     <div class="global-actions"><button class="guide-lang" aria-label="${t('Switch to English','한국어로 보기')}">${t('KO / EN','EN / KO')}</button>
-    <button class="rose-menu-button" aria-label="${t('장미 메뉴 열기','Open rose menu')}" aria-haspopup="dialog"><svg class="rose-mark" viewBox="42 0 163 111" aria-hidden="true" focusable="false">
-      <defs>
-        <clipPath id="menu-bloom"><path d="M40 0H207V96L174 99Q158 102 146 100C138 98 138 96 130 97C112 100 101 97 91 90Q85 85 78 85H40Z"/></clipPath>
-        <filter id="menu-blush" color-interpolation-filters="sRGB">
-          <feComponentTransfer>
-            <feFuncR type="linear" slope=".78" intercept=".18"/>
-            <feFuncG type="linear" slope=".61" intercept=".08"/>
-            <feFuncB type="linear" slope=".70" intercept=".15"/>
-          </feComponentTransfer>
-        </filter>
-      </defs>
-      <image href="./media/funeral-rose.webp" width="240" height="240" clip-path="url(#menu-bloom)" filter="url(#menu-blush)"/>
-    </svg></button></div>
-    <dialog class="rose-menu" aria-labelledby="menu-title"><div class="rose-menu-head"><h2 id="menu-title">${t('전시 메뉴','Exhibition menu')}</h2><button class="menu-close" aria-label="${t('메뉴 닫기','Close menu')}" autofocus>×</button></div><nav class="rose-menu-nav">${links}</nav></dialog>
+    <button class="rose-menu-button" aria-haspopup="dialog" aria-controls="rose-menu" aria-label="${t('메뉴 열기','Open menu')}"><span class="rose-mark" aria-hidden="true"></span><span>${t('메뉴','Menu')}</span></button></div>
+    <dialog id="rose-menu" class="rose-menu" aria-labelledby="menu-title"><div class="rose-menu-head"><h2 id="menu-title">${t('전시 메뉴','Exhibition menu')}</h2><button class="menu-close" aria-label="${t('메뉴 닫기','Close menu')}" autofocus>×</button></div><nav class="rose-menu-nav">${links}</nav></dialog>
   </div>`;
   const host=el('header'), dialog=host.querySelector('dialog');
   host.querySelector('.rose-menu-button').onclick=()=>dialog.showModal();
