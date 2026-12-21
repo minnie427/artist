@@ -236,9 +236,9 @@ body{font-family:var(--sans);padding:0;background:var(--paper)}
 .global-actions{display:flex;align-items:center;gap:16px}
 .guide-lang,.rose-menu-button{min-height:44px;background:none;border:0;color:#fff;padding:0;cursor:pointer}
 .guide-lang{font:500 .88rem/1.3 var(--mono);letter-spacing:.07em}
-.rose-menu-button{--rose-pink:hsl(326 100% 72%);display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:3px 13px 3px 6px;border:1px solid var(--rose-pink);border-radius:999px;background:#1f141b;color:#ffd1eb;font:700 1rem/1.2 var(--sans);white-space:nowrap}
-.rose-mark{display:block;width:36px;height:36px;background:var(--rose-pink);-webkit-mask:url("./media/portfolio-rose.webp") center/contain no-repeat;mask:url("./media/portfolio-rose.webp") center/contain no-repeat}
-.rose-menu-button:hover,.rose-menu-button:focus-visible{background:#482039;color:#fff}
+.rose-menu-button{--rose-pink:hsl(326 100% 72%);display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid var(--rose-pink);border-radius:50%;background:#1f141b}
+.rose-mark{display:block;width:34px;height:34px;background:var(--rose-pink);-webkit-mask:url("./media/portfolio-rose.webp") center/contain no-repeat;mask:url("./media/portfolio-rose.webp") center/contain no-repeat}
+.rose-menu-button:hover,.rose-menu-button:focus-visible{background:#482039}
 .rose-menu-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .rose-menu-button:active{background:#652444;border-color:#ffd1eb}
 .rose-menu{position:fixed;inset:0;margin:0 auto;border:0;width:min(100%,var(--guide-width));max-width:none;height:100%;max-height:100%;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 25px 28px;background:#111;color:#fff}
@@ -345,7 +345,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .arrival-byline,.arrival-summary,.cover-meta,.exhibition-copy p,.info-list{font-weight:500}
 @media(max-width:390px){.guide-bar .global-actions{gap:10px}.wordmark{letter-spacing:.12em}}
 @media(max-width:370px){.guide-bar .global-actions{gap:6px}.guide-lang{letter-spacing:0}.wordmark{letter-spacing:.1em}}
-@media(max-width:345px){.wordmark{font-size:.75rem;letter-spacing:.06em}.rose-mark{width:30px;height:30px}.rose-menu-button{padding-inline:5px 10px}}
+@media(max-width:345px){.wordmark{font-size:.75rem;letter-spacing:.06em}}
 .atlas{padding-top:.5rem}
 .atlas-header .floor-code{display:flex;align-items:center;justify-content:space-between}
 .entry-return{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:#ffacd2;font:600 1.125rem/1.45 var(--sans);letter-spacing:normal}
@@ -534,8 +534,8 @@ function header(route) {
   el('header').innerHTML=`<div class="guide-bar">
     <a class="wordmark" href="#home" aria-label="${t('전시장 도면','Gallery map')}"><span>SUPERPOSITION</span><span>2026</span></a>
     <div class="global-actions"><button class="guide-lang" aria-label="${t('Switch to English','한국어로 보기')}">${t('KO / EN','EN / KO')}</button>
-    <button class="rose-menu-button" aria-haspopup="dialog" aria-controls="rose-menu" aria-label="${t('메뉴 열기','Open menu')}"><span class="rose-mark" aria-hidden="true"></span><span>${t('메뉴','Menu')}</span></button></div>
-    <dialog id="rose-menu" class="rose-menu" aria-labelledby="menu-title"><div class="rose-menu-head"><h2 id="menu-title">${t('전시 메뉴','Exhibition menu')}</h2><button class="menu-close" aria-label="${t('메뉴 닫기','Close menu')}" autofocus>×</button></div><nav class="rose-menu-nav">${links}</nav></dialog>
+    <button class="rose-menu-button" aria-haspopup="dialog" aria-controls="rose-menu" aria-label="${t('메뉴 열기','Open menu')}"><span class="rose-mark" aria-hidden="true"></span></button></div>
+    <dialog id="rose-menu" class="rose-menu" aria-labelledby="menu-title"><div class="rose-menu-head"><h2 id="menu-title">${t('전시 안내','Exhibition guide')}</h2><button class="menu-close" aria-label="${t('메뉴 닫기','Close menu')}" autofocus>×</button></div><nav class="rose-menu-nav">${links}</nav></dialog>
   </div>`;
   const host=el('header'), dialog=host.querySelector('dialog');
   host.querySelector('.rose-menu-button').onclick=()=>dialog.showModal();
