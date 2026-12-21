@@ -320,7 +320,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .room-scene{display:block;width:100%;height:auto;max-height:52svh;overflow:visible}
 .art-pin{cursor:pointer;outline:none}
 .art-pin:is(:hover,:focus-visible,:active) .pin{fill:#ffbedc;stroke:#ffbedc}
-.art-pin:is(:hover,:focus-visible,:active) text{fill:#171216}
+.art-pin:is(:hover,:focus-visible,:active) text{fill:#171216;stroke:#171216}
 .art-pin:focus-visible .pin{stroke:#fff;stroke-width:4}
 .rotate-group{display:flex;align-items:center;justify-content:center;gap:.25rem;flex-wrap:wrap}
 .rotate-group span{font:600 1.0625rem/1.45 var(--sans);color:#f6e4ef;margin-right:.5rem}
@@ -505,7 +505,7 @@ function galleryModel(){
     const [x,y]=point(spots[i]);
     return '<a href="#'+w.id+'" class="art-pin" aria-label="'+w.number+' '+workName(w)+'"><g transform="translate('+x+' '+y+')">'+
       '<circle r="53" fill="transparent"/><circle class="pin" r="32" fill="#151117" stroke="#ffacd2" stroke-width="2.2"/>'+
-      '<text y="12" font-family="Menlo,Consolas,monospace" font-size="34" font-weight="700" text-anchor="middle" fill="#ffbbda">'+w.number+'</text></g></a>';
+      '<text y="12" font-family="Menlo,Consolas,monospace" font-size="34" font-weight="500" text-anchor="middle" fill="#ffbbda" stroke="#ffbbda" stroke-width=".85" stroke-linejoin="round">'+w.number+'</text></g></a>';
   }).join('');
   return '<svg class="room-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 -74 770 716" role="group" aria-label="'+t('전시장 3D 도면','3D exhibition map')+'">'+out+pins+'</svg>';
 }
