@@ -320,7 +320,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .room-scene{display:block;width:100%;height:auto;max-height:52svh;overflow:visible}
 .art-pin{cursor:pointer;outline:none}
 .art-pin:is(:hover,:focus-visible,:active) .pin{fill:#ffbedc;stroke:#ffbedc}
-.art-pin:is(:hover,:focus-visible,:active) text{fill:#171216;stroke:#171216}
+.art-pin:is(:hover,:focus-visible,:active) text{fill:#171216}
 .art-pin:focus-visible .pin{stroke:#fff;stroke-width:4}
 .rotate-group{display:flex;align-items:center;justify-content:center;gap:.25rem;flex-wrap:wrap}
 .rotate-group span{font:600 1.0625rem/1.45 var(--sans);color:#f6e4ef;margin-right:.5rem}
@@ -354,7 +354,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .entry-return:hover,.entry-return:focus-visible{text-decoration:underline}
 .entrance-pin{cursor:pointer}
 .entrance-pin:is(:focus-visible,:hover,:active) .entrance-ring{stroke:#fff;stroke-width:4;fill:#462536}
-.entrance-pin text{font:700 34px var(--sans)}
+.entrance-pin text{font:500 34px var(--sans)}
 .arrival-cover .exhibition-copy{margin:2rem auto 0}
 .arrival-cover .exhibition-copy h2{margin:0 0 1.35rem;padding:0;border:0;text-align:center}
 .arrival-cover .exhibition-copy p{margin-block:1.15rem}
@@ -492,7 +492,7 @@ function galleryModel(){
   const entryX=Math.max(94,ex),entryY=ey+69;
   out+='<a href="#visit" class="entrance-pin" aria-label="'+t('입구 · 전시 포스터와 관람 안내','Entry · Exhibition poster and visitor information')+'"><g transform="translate('+entryX+' '+entryY+')">'+
     '<rect x="-91" y="-50" width="182" height="100" fill="transparent"/><rect class="entrance-ring" x="-78" y="-27" width="156" height="54" rx="27" fill="#24151f" stroke="#ffaacd" stroke-width="2.5"/>'+
-    '<text x="-18" y="12" text-anchor="middle" fill="#ffc2e1" font-family="sans-serif" font-weight="700" font-size="34">'+t('입구','Entry')+'</text>'+
+    '<text x="-18" y="12" text-anchor="middle" fill="#ffc2e1" font-family="sans-serif" font-weight="500" font-size="34">'+t('입구','Entry')+'</text>'+
     '<path d="M37 0H58M48 -10L58 0 48 10" fill="none" stroke="#ffc2e1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></a>';
   for(const [n,x] of [[1,4.43],[2,-4.88]]){
     const [tx,ty]=point([x,0,3.15]);
@@ -505,7 +505,7 @@ function galleryModel(){
     const [x,y]=point(spots[i]);
     return '<a href="#'+w.id+'" class="art-pin" aria-label="'+w.number+' '+workName(w)+'"><g transform="translate('+x+' '+y+')">'+
       '<circle r="53" fill="transparent"/><circle class="pin" r="32" fill="#151117" stroke="#ffacd2" stroke-width="2.2"/>'+
-      '<text y="12" font-family="Menlo,Consolas,monospace" font-size="34" font-weight="500" text-anchor="middle" fill="#ffbbda" stroke="#ffbbda" stroke-width=".85" stroke-linejoin="round">'+w.number+'</text></g></a>';
+      '<text y="12" font-family="Menlo,Consolas,monospace" font-size="34" font-weight="400" text-anchor="middle" fill="#ffbbda">'+w.number+'</text></g></a>';
   }).join('');
   return '<svg class="room-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 -74 770 716" role="group" aria-label="'+t('전시장 3D 도면','3D exhibition map')+'">'+out+pins+'</svg>';
 }
